@@ -190,7 +190,7 @@ function draw(){
 }
 // The front page of one tab
 function tabPage(A,on){
-  $('tp').hidden=!on;
+  $('tp').hidden=!on;document.querySelector('main').dataset.page=on?topic:'home';
   const grp=t=>Object.keys(GROUP).find(g=>GROUP[g].includes(t)),mark={'dd-ent':'entertainment','dd-gam':'games-collectibles'};
   document.querySelectorAll('#qrow a').forEach(a=>a.getAttribute('href')==='#'+topic?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   for(const[b,g]of Object.entries(mark))$(b).classList.toggle('on',topic===g||GROUP[g].includes(topic));

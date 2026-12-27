@@ -42,6 +42,10 @@ html .tp-a svg{animation:float 7s ease-in-out infinite alternate;filter:none}htm
 html .band{background:linear-gradient(90deg,#07060df2,#07060db8)}html .band img{border:1px solid var(--g);box-shadow:0 0 40px #7a35e866;transition:transform .6s var(--ease)}html .band img:hover{transform:perspective(700px) rotateY(-9deg) scale(1.03)}
 #abouttext span{transition:opacity .35s}
 html dialog{border:1px solid var(--v);box-shadow:0 0 70px #7a35e880}html dialog[open]{animation:open .35s var(--ease)}
+/* Comics page: a deep purple glow with a little film grain, no grid */
+html [data-page=comics] .tp-b{position:relative;isolation:isolate;border-bottom:0;background:radial-gradient(46% 90% at 74% 34%,#8d45ffb8,transparent 72%),radial-gradient(38% 80% at 96% 86%,#6a24d9b0,transparent 72%),radial-gradient(44% 75% at 44% 108%,#5a1fc27a,transparent 72%),linear-gradient(100deg,#090512 0 22%,#1c0c40 62%,#150932)}
+html [data-page=comics] .tp-b::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.2;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+html [data-page=comics] .sheet{background:radial-gradient(70% 420px at 78% 0,#5a1fc259,transparent),radial-gradient(60% 380px at 8% 70%,#4316933d,transparent),#0a0615}
 /* the city */
 .hero{position:relative;overflow:hidden;min-height:clamp(600px,86vh,840px);display:flex;flex-direction:column;justify-content:space-between;background:#07060d}
 .city{position:absolute;inset:0}.city>i{position:absolute;inset:-4% -3% 0;background-position:50% 100%;background-size:cover;background-repeat:no-repeat;will-change:transform}
