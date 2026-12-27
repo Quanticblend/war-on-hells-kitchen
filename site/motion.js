@@ -5,7 +5,7 @@ let lenis=null;
 if(!calm&&window.Lenis){lenis=new Lenis({lerp:.1,wheelMultiplier:1});const f=t=>{lenis.raf(t);requestAnimationFrame(f)};requestAnimationFrame(f);
   new MutationObserver(()=>document.querySelector('dialog[open]')?lenis.stop():lenis.start()).observe(q('#reader'),{attributes:true,attributeFilter:['open']})}
 window.glide=y=>(lenis?.resize(),typeof y==='number')?(lenis?lenis.scrollTo(y,{immediate:true,force:true}):scrollTo(0,y)):(lenis?lenis.scrollTo(y,{offset:-120}):y.scrollIntoView());
-const layers=[['.c0',.05,3],['.c1',.14,7],['.c2',.26,14],['.c3',.4,24]].map(([s,k,x])=>[q(s),k,x]);
+const layers=[['.c0',.05,2],['.c1',.13,7],['.c2',.25,15],['.c3',.4,24],['.c4',.62,44]].map(([s,k,x])=>[q(s),k,x]);
 let mx=0,cx=0,words=[],last='';
 function split(){const p=q('#abouttext'),t=p.textContent;if(calm||t===last&&words.length)return;last=t;
   p.replaceChildren(...t.split(/(\s+)/).map(w=>{if(!w.trim())return document.createTextNode(w);const s=document.createElement('span');s.textContent=w;return s}));words=[...p.children]}
