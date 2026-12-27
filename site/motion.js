@@ -7,7 +7,7 @@ if(!calm&&window.Lenis){lenis=new Lenis({lerp:.1,wheelMultiplier:1});const f=t=>
 window.glide=y=>(lenis?.resize(),typeof y==='number')?(lenis?lenis.scrollTo(y,{immediate:true,force:true}):scrollTo(0,y)):(lenis?lenis.scrollTo(y,{offset:-120}):y.scrollIntoView());
 const layers=[['.c0',.05,2],['.c1',.13,7],['.c2',.25,15],['.c3',.4,24],['.c4',.62,44],['.m1',.19,11],['.m2',.32,19],['.m3',.5,32]].map(([s,k,x])=>[q(s),k,x]);
 // the street: how far each layer travels on the way down, how much it grows as you walk, and how it leans with the pointer
-const pose={y:0,w:0},topics=q('#topics'),street=q('.street'),cam=q('.cam'),floor=[['.g0',.5,.015,1],['.g1',.8,.05,3],['.g5',.84,.07,4],['.g2',.9,.1,7],['.g6',.95,.13,9],['.g3',1,.18,13],['.g4',1.32,.34,24],['.g7',.5,.12,16],['.g8',.9,.08,7]].map(([s,...a])=>[q(s),...a]);
+const pose={y:0,w:0},topics=q('#topics'),street=q('.street'),cam=q('.cam'),floor=[['.g0',.5,.015,1],['.g1',.8,.05,3],['.g5',.84,.07,4],['.g2',.9,.1,7],['.g6',.95,.13,9],['.g3',1,.18,13],['.g4',1.32,.34,24],['.g7',.5,.12,16],['.g8',.9,.08,7],['.g9',1,.18,13],['.ga',.9,.1,7]].map(([s,...a])=>[q(s),...a]);
 new IntersectionObserver((L,o)=>{if(L.some(e=>e.isIntersecting)){street.classList.add('on');o.disconnect()}},{rootMargin:'1400px'}).observe(topics);
 const cloud=[...document.querySelectorAll('.cloud i')];
 function descend(){if(!topics.offsetParent)return;const r=topics.getBoundingClientRect(),H=innerHeight;if(r.top<H*1.4&&r.top>-H)cloud.forEach((e,i)=>e.style.transform=`translate3d(${(-cx*(6+i*9)).toFixed(1)}px,${((r.top/H-.5)*H*[-.1,.06,.2][i]).toFixed(1)}px,0)`);if(r.top>H||r.bottom<0)return;
