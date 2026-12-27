@@ -4,7 +4,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
-const TOPICS = { Comics: 'comics', Movies: 'movies', Shows: 'shows', 'Trading cards': 'cards' };
+const TOPICS = { Comics: 'comics', Movies: 'movies', Shows: 'shows', 'Trading cards': 'cards', Manga: 'manga', 'Video games': 'games' };
 const HEAT = { Mild: 1, Spicy: 2, Nuclear: 3 };
 const FIELDS = ['Topic', 'Your take', 'How hot is it?', 'YouTube or other link', 'Picture or short video'];
 

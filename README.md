@@ -1,6 +1,6 @@
 # War on Hell's Kitchen
 
-A fan site for takes on comics, movies, shows and trading cards.
+A fan site for takes on comics, manga, movies, shows, video games and trading cards.
 
 ## Post a take
 Open **Issues > New issue > A take**, fill in the form and submit. The owner's takes go on the site by themselves, usually within a couple of minutes.

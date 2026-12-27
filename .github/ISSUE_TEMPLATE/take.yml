@@ -1,5 +1,5 @@
 name: A take
-description: Write a take on a comic, movie, show or trading card. It goes on the site once the owner approves it.
+description: Write a take on a comic, manga, movie, show, trading card or video game. It goes on the site once the owner approves it.
 title: ""
 body:
   - type: markdown
@@ -9,7 +9,7 @@ body:
     id: topic
     attributes:
       label: Topic
-      options: [Comics, Movies, Shows, Trading cards]
+      options: [Comics, Manga, Movies, Shows, Trading cards, Video games]
     validations: { required: true }
   - type: textarea
     id: take
