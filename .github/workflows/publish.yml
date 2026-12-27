@@ -1,0 +1,29 @@
+name: Publish site
+on:
+  push: { branches: [main] }
+  issues: { types: [opened, edited, labeled, unlabeled, closed, reopened, deleted] }
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: read
+  pages: write
+  id-token: write
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  publish:
+    # GitHub Pages needs a public repository on a free account, so wait until it is public.
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node --test scripts/build-posts.test.mjs
+      - run: node scripts/build-posts.mjs
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,36 @@
+name: A take
+description: Write a take on a comic, movie, show or trading card. It goes on the site once the owner approves it.
+title: ""
+body:
+  - type: markdown
+    attributes:
+      value: Put the headline of your take in the **title** box above.
+  - type: dropdown
+    id: topic
+    attributes:
+      label: Topic
+      options: [Comics, Movies, Shows, Trading cards]
+    validations: { required: true }
+  - type: textarea
+    id: take
+    attributes:
+      label: Your take
+    validations: { required: true }
+  - type: dropdown
+    id: heat
+    attributes:
+      label: How hot is it?
+      options: [Mild, Spicy, Nuclear]
+      default: 1
+    validations: { required: true }
+  - type: input
+    id: link
+    attributes:
+      label: YouTube or other link
+      description: Optional. YouTube videos play right on the site.
+      placeholder: https://
+  - type: textarea
+    id: media
+    attributes:
+      label: Picture or short video
+      description: Optional. Drag one file into this box.
