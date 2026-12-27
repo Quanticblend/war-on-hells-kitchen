@@ -13,15 +13,12 @@ html body::after{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:
 @keyframes drift{to{transform:translate3d(6%,-5%,0) scale(1.08)}}
 html .sheet{background:linear-gradient(#a56bff0d 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,#a56bff0d 1px,transparent 1px) 0 0/64px 64px,#0a0814e0}
 html .top{background:#07060de6;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-/* the title: a clean glow, with small cars circling it in the clear space around the letters */
+/* the title: a clean glow, with 3D cars (drawn by motion.js) weaving behind and in front of the letters */
 #name,#fname{text-shadow:0 0 .03em #fff,0 0 .28em #b48affb3,0 0 .8em #7a35e8b3}
-.mark{position:relative;display:inline-block;margin-left:8px}.mark #name{position:relative;z-index:1;white-space:nowrap}
-.track{position:absolute;inset:4px -14px;border-radius:99px;pointer-events:none}
-.oc{display:none;position:absolute;width:25px;height:9px;offset-rotate:auto;animation:lap 16s var(--o) linear infinite;will-change:offset-distance}@keyframes lap{to{offset-distance:100%}}
-@supports(offset-path:border-box){.oc{display:block;offset-path:border-box}}
-.oc::before{content:"";position:absolute;right:calc(100% - 2px);top:3.5px;width:34px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--h));transform-origin:100% 50%;animation:ribbon 16s var(--o) linear infinite}@keyframes ribbon{0%,1%{transform:scaleX(0)}8%,41%{transform:none}44%,51%{transform:scaleX(0)}58%,91%{transform:none}94%,100%{transform:scaleX(0)}}
-.oc svg{position:absolute;inset:0;width:100%;overflow:visible;animation:upright 16s var(--o) linear infinite}@keyframes upright{0%,46%{transform:none}47%,96%{transform:scaleY(-1)}97%,100%{transform:none}}
-@media(max-width:560px){.track{inset:0 -11px}.oc{width:19px;height:7px}.oc::before{top:2.500px;width:24px}}
+.mark{position:relative;display:inline-block;margin-left:20px}.mark #name{position:relative;z-index:1;white-space:nowrap}
+.mark canvas{position:absolute;inset:-10px -56px;width:calc(100% + 112px);height:calc(100% + 20px);pointer-events:none;z-index:0}.mark canvas+canvas{z-index:2}
+@media(max-width:560px){.mark{margin-left:10px}}
+html .top{overflow-x:clip}
 /* links and buttons */
 html .quick a,html .quick .dd{background:linear-gradient(var(--g),var(--g)) 50% 100%/0 2px no-repeat;transition:background-size .35s var(--ease),color .25s}
 html .quick a:hover,html .quick .dd:hover,html .quick [aria-current],html .quick .dd.on{background-size:100% 2px;color:var(--g);text-decoration:none;box-shadow:none}
@@ -72,9 +69,9 @@ html [data-page]:not([data-page=home]) .tp-e{background:#110d1fa6}
 .city .c0{background-image:url(city-sky.jpg)}.city .c1{background-image:url(city-far.webp)}.city .c2{background-image:url(city-mid.webp)}.city .c3{background-image:url(city-near.webp)}
 /* flying cars, each with a light trail */
 .city>b{position:absolute;left:0;width:var(--t);height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--h));animation:fly var(--d,11s) linear var(--w,0s) infinite;will-change:transform}.city>b.r{background:linear-gradient(270deg,transparent,var(--h));animation-direction:reverse}
-.city>b svg{position:absolute;left:calc(100% - 3px);top:50%;width:var(--s);margin-top:calc(var(--s)*-.2);overflow:visible;animation:bobcar 2.4s ease-in-out infinite alternate}.city>b.r svg{left:auto;right:calc(100% - 3px);animation-name:bobcarback}
-@keyframes bobcar{from{transform:translateY(-1.5px) rotate(-1.5deg)}to{transform:translateY(1.5px) rotate(1.5deg)}}@keyframes bobcarback{from{transform:scaleX(-1) translateY(-1.5px) rotate(-1.5deg)}to{transform:scaleX(-1) translateY(1.5px) rotate(1.5deg)}}
-@keyframes fly{from{transform:translateX(-230px)}to{transform:translateX(calc(100vw + 110px))}}
+.cs{position:absolute;left:calc(100% - var(--s)*.34);top:50%;width:calc(var(--s)*1.72);aspect-ratio:16/9;margin-top:calc(var(--s)*-.5);background:url(cars.webp) calc(var(--i)*25%) 0/500% 100% no-repeat;animation:bobcar 2.4s ease-in-out infinite alternate}.city>b.r .cs{left:auto;right:calc(100% - var(--s)*.34)}
+@keyframes bobcar{from{transform:translateY(-1.5px) rotate(-1.5deg)}to{transform:translateY(1.5px) rotate(1.5deg)}}
+@keyframes fly{from{transform:translateX(-240px)}to{transform:translateX(calc(100vw + 110px))}}
 /* three shadow figures hidden in the skyline. They share the city art's coordinates, so they always stand on real rooftops. */
 .sc{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 /* the Night Editor: caught in a passing searchlight, then gone */
@@ -118,4 +115,4 @@ html .vh .light{font-size:clamp(34px,5.6vw,68px)}html .vh{margin:0 0 26px;justif
 /* the old page stays put underneath while the new one fades in over it, so nothing white can show through */
 ::view-transition{background:#07060d}::view-transition-old(root){animation:none;mix-blend-mode:normal}::view-transition-new(root){animation:.4s var(--ease) both pagein;mix-blend-mode:normal}@keyframes pagein{from{opacity:0}}
 @media(max-width:1100px){html .quick .w{justify-content:flex-start;gap:2px}}
-@media(prefers-reduced-motion:reduce){.rv>*{opacity:1}.city>b,.sc,.oc{display:none!important}html .hero h2{background-position:38% 0}html .tp-t h2{background-position:22% 0}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@media(prefers-reduced-motion:reduce){.rv>*{opacity:1}.city>b,.sc{display:none!important}html .hero h2{background-position:38% 0}html .tp-t h2{background-position:22% 0}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}

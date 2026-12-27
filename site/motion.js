@@ -35,4 +35,22 @@ if(!calm){addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;const c
 const seen=new WeakSet(),io=new IntersectionObserver(L=>L.forEach(e=>{if(e.isIntersecting){e.target.classList.replace('rv','in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -7% 0px'});
 function watch(){split();lay();if(calm)return;for(const e of all('.four,.three,.one,.two,.subs,.more2,.band .w,.cols')){if(seen.has(e)||!e.offsetParent)continue;seen.add(e);if(e.getBoundingClientRect().top>innerHeight*.93){e.classList.add('rv');io.observe(e)}}}
 addEventListener('drawn',()=>requestAnimationFrame(watch));requestAnimationFrame(watch);
+
+// 3D cars that spiral around and through the title: far half of each loop behind the letters, near half in front
+if(!calm){const mark=q('.mark'),name=q('#name'),back=document.createElement('canvas'),front=document.createElement('canvas');
+  mark.prepend(back);mark.append(front);back.ariaHidden=front.ariaHidden='true';
+  const cars=[['car-1.webp','61,255,154',0],['car-2.webp','190,150,255',.35],['car-3.webp','236,130,255',.68]].map(([src,c,o])=>{const im=new Image();im.src=src;return{im,c,o,tail:[]}}),TAU=Math.PI*2,LAP=17000,WAVES=6;
+  let W=0,H=0,A=0,tw=0,th=0,cell=46,R=1;const B=back.getContext('2d'),F=front.getContext('2d');
+  const fit=()=>{tw=name.offsetWidth;th=mark.offsetHeight;W=tw+112;H=th+20;R=Math.min(2.5,devicePixelRatio||1);for(const c of[back,front]){c.width=W*R;c.height=H*R}const small=innerWidth<=560;A=tw/2+(small?6:16);cell=small?38:50;cars.forEach(c=>c.tail=[])};
+  new ResizeObserver(fit).observe(mark);
+  const at=(u,o)=>{const a=u*TAU,w=a*WAVES/2*1+o*TAU;return{x:W/2-A*Math.cos(a),y:H/2+(th/2-7)*Math.sin(w),z:Math.cos(w),a,w}};
+  const fly=t=>{if(W){for(const g of[B,F]){g.setTransform(R,0,0,R,0,0);g.clearRect(0,0,W,H)}
+    for(const c of cars){const u=(t/LAP+c.o)%1,p=at(u,c.o),n=at((u+.004)%1,c.o),s=1+.2*p.z;
+      c.tail.push(p);if(c.tail.length>26)c.tail.shift();
+      for(let i=1;i<c.tail.length;i++){const a=c.tail[i-1],b=c.tail[i],g=b.z>0?F:B,k=i/c.tail.length;if(Math.abs(a.x-b.x)>60)continue;g.lineCap='round';
+        for(const[w,o]of[[5,.12],[1.6,.75]]){g.strokeStyle=`rgba(${c.c},${(k*k*o).toFixed(3)})`;g.lineWidth=w;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}}
+      if(!c.im.complete||!c.im.naturalWidth)continue;
+      const yaw=Math.atan2(.32*Math.cos(p.a)-.16*Math.sin(p.w),Math.sin(p.a)),f=((Math.round(yaw/TAU*36)%36)+36)%36,g=p.z>0?F:B,w=cell*s,h=w*9/16,dx=n.x-p.x,tilt=Math.max(-.38,Math.min(.38,Math.atan2(n.y-p.y,Math.abs(dx)+.6)*.55))*(dx<0?-1:1);
+      g.save();g.globalAlpha=p.z>0?1:.82;g.translate(p.x,p.y);g.rotate(tilt);g.drawImage(c.im,f%6*192,(f/6|0)*108,192,108,-w/2,-h/2,w,h);g.restore()}}
+    requestAnimationFrame(fly)};requestAnimationFrame(fly)}
 }
