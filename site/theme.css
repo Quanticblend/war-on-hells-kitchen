@@ -87,7 +87,7 @@ html [data-page]:not([data-page=home]) .tp-e{background:#110d1fa6}
 .sc{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 /* the fox keeps watch on the roof while his sign is lit */
 .beam,.spill{opacity:0;animation:call 64s 2s ease-in-out infinite}.beam{transform-origin:1500px 1130px;animation-name:call,lean,roam;animation-duration:64s,64s,10.7s;animation-iteration-count:infinite;animation-direction:normal,normal,alternate;animation-delay:2s,2s,0s}
-@keyframes call{0%{opacity:0}14%,72%{opacity:1}86%,100%{opacity:0}}@keyframes lean{0%{transform:rotate(-5deg)}17%{transform:rotate(1.8deg)}33%{transform:rotate(-6deg)}50%{transform:rotate(2.2deg)}66%{transform:rotate(-4.500deg)}86%,100%{transform:rotate(2deg)}}@keyframes roam{from{scale:.95}to{scale:1.06}}
+@keyframes call{0%{opacity:0}14%,72%{opacity:1}86%,100%{opacity:0}}@keyframes lean{0%{transform:rotate(-5deg)}17%{transform:rotate(1.8deg)}33%{transform:rotate(-6deg)}50%{transform:rotate(2.2deg)}66%{transform:rotate(-4.500deg)}86%,100%{transform:rotate(2deg)}}@media(max-width:760px){.beam{animation-name:call,leanp,roam}}@keyframes leanp{0%,33%,66%{transform:rotate(-.6deg)}17%,50%,86%,100%{transform:rotate(2deg)}}@keyframes roam{from{scale:.95}to{scale:1.06}}
 .air{animation:air 7s ease-in-out infinite alternate}@keyframes air{from{opacity:.7}to{opacity:1}}
 .guard{animation:guard 1.5s steps(12) infinite}@keyframes guard{to{transform:translateX(-3072px)}}
 /* he springs up out of the mist, stands guard, then dives back in */
