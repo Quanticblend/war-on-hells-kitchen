@@ -19,9 +19,9 @@ html .quick{border-top:0}html .quick::before{content:"";position:absolute;inset:
 html #search-box{background:#1d0c3266;border:1px solid #cba9ff3d;color:#fff;border-radius:10px;transition:border-color .25s,background .25s}html #search-box::placeholder{color:#d3c2ea}html #search-box:focus{border-color:#ffd98a;background:#1d0c32b3}
 html .quick a,html .quick .dd,.top summary{text-shadow:0 0 10px #0d0418,0 1px 3px #0d0418}
 /* the title: a clean glow, with 3D cars (drawn by motion.js) weaving behind and in front of the letters */
-/* the title is a yellow neon tube: steady most of the time, with a couple of stutters every nine seconds (never more than two dips in a second) */
+/* the title is a yellow neon tube. motion.js switches the lit layer frame by frame, 24 times a second, over the dark glass of the unlit tube */
 html #name,html #fname{color:#fff6d6;--gl:0 0 .036em #fffbea,0 0 .34em #ffd75ed6,0 0 .96em #ffae2bd6,0 0 1.7em #ff9a1f4d;text-shadow:var(--gl)}
-html #name{animation:neonsign 9s linear 1.2s infinite}@keyframes neonsign{0%,30%,34.5%,37%,43%,74%,79%,100%{color:#fff6d6;opacity:1;text-shadow:var(--gl)}31.2%,33%{color:#d9b877;opacity:.62;text-shadow:0 0 .03em #ffe9b0,0 0 .2em #ffc23d4d,0 0 .6em #ff9a1f26,0 0 1em #ff9a1f00}38.5%,39.5%{color:#efd498;opacity:.8;text-shadow:0 0 .03em #fff0c4,0 0 .28em #ffcb4d8c,0 0 .8em #ffa42566,0 0 1.3em #ff9a1f1a}75%,77%{color:#cfac6b;opacity:.55;text-shadow:0 0 .03em #ffe2a0,0 0 .16em #ffbe3a40,0 0 .5em #ff9a1f1a,0 0 1em #ff9a1f00}}
+html #name.neon{font-kerning:none;color:#7a5c44;text-shadow:0 0 .03em #2a1420,0 1px 2px #12061f}#name .lit{position:absolute;inset:0;color:#fff6d6;text-shadow:var(--gl);pointer-events:none}#name .lit{will-change:opacity}
 .mark{position:relative;display:inline-block;margin-left:20px}.mark #name{position:relative;z-index:1;white-space:nowrap}
 
 @media(max-width:560px){.mark{margin-left:10px}}
