@@ -51,7 +51,7 @@ html [data-page=comics] .sheet{background:none}html [data-page=comics] #feed{bac
 [data-page=comics] .tp-low{position:relative;isolation:isolate}
 .tp-g i{position:absolute;inset:-64px;background:linear-gradient(#c9a6ff3d 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,#c9a6ff3d 1px,transparent 1px) 0 0/64px 64px;animation:gridmove 24s linear infinite;will-change:transform}@keyframes gridmove{to{transform:translate3d(64px,64px,0)}}
 html [data-page=comics] #tp{position:relative;isolation:isolate}
-html [data-page=comics] #tp::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(grain.png) 0 0/400px;-webkit-mask-image:linear-gradient(#000 0 420px,#0009 760px,#0009 calc(100% - 200px),transparent);mask-image:linear-gradient(#000 0 420px,#0009 760px,#0009 calc(100% - 200px),transparent)}
+html [data-page=comics] #tp::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.55;background:url(grain.png) 0 0/400px;-webkit-mask-image:linear-gradient(#000 0 420px,#0009 760px,#0009 calc(100% - 200px),transparent);mask-image:linear-gradient(#000 0 420px,#0009 760px,#0009 calc(100% - 200px),transparent)}
 html [data-page=comics] .tp-a{-webkit-mask-image:linear-gradient(#000 0 58%,transparent 97%);mask-image:linear-gradient(#000 0 58%,transparent 97%)}
 html [data-page=comics] .tp-e{background:#110d1fa6}
 /* the city */
