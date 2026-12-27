@@ -162,7 +162,7 @@ html .vh .light{font-size:clamp(34px,5.6vw,68px)}html .vh{margin:0 0 26px;justif
 .cut{position:absolute;inset:0;overflow:hidden}.cut>i{position:absolute;left:50%;top:0;width:var(--sw);aspect-ratio:2400/1300;margin-left:calc(var(--sw)/-2);background-size:100% 100%;will-change:transform}
 @media(max-width:900px){#videos{padding-bottom:150vh}}
 /* the hideout: old screens, water, drips, something watching from the side tunnels */
-.scr{position:absolute;opacity:.93}.pour{position:absolute;left:26.833%;top:14.615%;width:23.333%;height:86.154%}.pour.two{left:49.875%;top:51.523%;width:19.133%;height:70.646%;transform:scaleX(-1)}
+.riv{position:absolute;left:19%;top:55%;width:62%;height:45%}.scr{position:absolute;opacity:.93}.pour{position:absolute;left:26.833%;top:14.615%;width:23.333%;height:86.154%}.pour.two{left:49.875%;top:51.523%;width:19.133%;height:70.646%;transform:scaleX(-1)}
 @media(max-aspect-ratio:3/4){.cut>.pipes{width:calc(var(--sw)*.62);margin-left:calc(var(--sw)*-.31);top:calc(var(--sw)*.05)}}
 .wv{position:absolute;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,#b9ffe6,transparent);opacity:0;animation:wave 5.5s ease-in-out var(--w) infinite}@keyframes wave{0%{opacity:0;transform:translateX(-22%) scaleX(.5)}45%{opacity:.55}100%{opacity:0;transform:translateX(22%) scaleX(1.1)}}
 .drip{position:absolute;top:0;width:2.5px;height:3.2%;border-radius:2px;background:linear-gradient(transparent,#b9ffe6);opacity:0;animation:drip var(--d) cubic-bezier(.6,0,1,.7) var(--w) infinite}@keyframes drip{0%,62%{opacity:0;transform:none}64%{opacity:.8}100%{opacity:.7;transform:translateY(2900%)}}

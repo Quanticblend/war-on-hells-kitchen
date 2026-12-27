@@ -142,7 +142,28 @@ const feed=(g,w,h,f,n)=>{const hold=24*(9+n*1.7),u=f+n*97,v=(n+Math.floor(u/hold
  g.strokeStyle='#dcd0ff38';g.lineWidth=.8;for(let i=0;i<9;i++){const x=(i*47+u*7)%(w+20)-10,y=(i*61+u*23)%(h+30)-20;g.beginPath();g.moveTo(x,y);g.lineTo(x-2,y+11);g.stroke()}
  g.fillStyle='#efe6ff';g.font='600 9px Oxanium,sans-serif';g.textAlign='left';g.fillText('CAM '+(v+1),5,h-5);if(u%24<14){g.fillStyle='#ff3a4a';g.beginPath();g.arc(w-8,8,2.6,0,7);g.fill()}};
 const show=(k,w,h,f,draw)=>{const[c,g]=sc[k],s=S[k].s;if(!near(c))return;g.clearRect(0,0,c.width,c.height);S[k].q.forEach((p,n)=>{flat(w,h,f,(o,W,H,F)=>{draw(o,W,H,F,n);lines(o,W,H,F)});onto(g,p,w,h,G=>G.drawImage(off,0,0))});g.globalCompositeOperation='destination-in';g.drawImage(mi,s[0],s[1],s[2],s[3],0,0,s[2],s[3]);g.globalCompositeOperation='source-over'};
-const step=t=>{requestAnimationFrame(step);const f=Math.floor(t*24/1000);if(document.hidden||f===at)return;at=f;if(!near(und))return;water(f);if(ok<2)return;
+const step=t=>{requestAnimationFrame(step);const f=Math.floor(t*24/1000);if(document.hidden||f===at)return;at=f;if(!near(und))return;water(f);if(river)river(f);if(ok<2)return;
  if(go^=1)show('cam',150,94,f,feed);else{show('tv',240,156,f,road);show('arc',72,58,f,hop)}};
-new IntersectionObserver((L,o)=>{if(!L.some(e=>e.isIntersecting))return;o.disconnect();wi.onload=()=>water(6);ci.onload=mi.onload=()=>ok++;wi.src='sewer-water.webp';if(calm)return;ci.src='cams.webp';mi.src='screens.png';requestAnimationFrame(step)},{rootMargin:'1500px'}).observe(vids)}
+// the channel: a live current. Each point knows where it lies on the water, so ripples are small and slow far off and long and quick up close; the mirror image of the room bends with them
+let river=0;const flood=()=>{const cv=document.createElement('canvas');cv.width=1488;cv.height=720;const g=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,preserveDrawingBuffer:true});if(!g)return;
+const fs=`precision highp float;uniform sampler2D R,M;uniform float T,K;varying vec2 v;
+float h(vec2 p){p=mod(p,289.);p=fract(p*vec2(.1031,.1030)+.017);p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*7.13);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float w(vec2 p){float a=n(vec2(p.x*1.1+.35*sin(p.y*.7),p.y*1.5+T*1.5))*.55;a+=n(vec2(p.x*2.1+3.+T*.12,p.y*3.4+T*2.3))*.29;a+=n(vec2(p.x*4.6-T*.2,p.y*7.+T*3.4))*.16;return a;}
+void main(){vec2 px=vec2(456.+v.x*1488.,880.+v.y*720.);float z=2500./(px.y-760.),x=(px.x-1200.)*z/1000.,d=clamp((px.y-760.)/840.,0.,1.);
+vec2 p=vec2(x,z);float e=.03+.02*z*.3,a=w(p),dx=(w(p+vec2(e,0))-a)/e,dz=(w(p+vec2(0,e))-a)/e;float far=1./(1.+z*.09);
+vec2 q=px+vec2(dx*(5.+30.*d),dz*(4.+40.*d))*far;vec3 c=texture2D(R,vec2((q.x-400.)/1600.,(q.y-860.)/740.)).rgb;
+float fr=clamp(.95-.5*d,.3,1.)*(1.-.22*clamp(dz,-1.,1.));vec3 deep=vec3(.015,.105,.115)*(1.-.3*d)*(.72+.6*a);c=c*fr+deep;
+float cur=n(vec2(x*5.5+.6*sin(z*.9+T*.4),z*.55+T*1.25)),cr=smoothstep(.56,.86,cur)*smoothstep(.36,.68,a);
+float gl=smoothstep(.42,1.05,dz)*smoothstep(.42,.66,a)*(1.+.9*d);float m=max(c.r,max(c.g,c.b));c+=vec3(.55,1.,.92)*(gl*(m*1.15+.10)+cr*(m*.55+.06));
+float ed=smoothstep(1.72,2.14,abs(x)+.16*(n(vec2(z*2.2+T*1.4,sign(x)*4.))-.5));c*=1.-.45*ed;c+=vec3(.45,.8,.8)*.16*smoothstep(.62,.8,n(vec2(z*5.+T*2.6,x*3.)))*ed;
+c=floor(c*22.+.5)/22.*.45+c*.55;float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,.88)+vec3(.048,.018,.082)*(1.-clamp(l*3.2,0.,1.));
+vec4 k=texture2D(M,v);float o=K<.5?k.r:k.g;gl_FragColor=vec4(clamp(c,0.,1.)*o,o);}`,vs='attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0,1);}';
+const P=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,vs],[g.FRAGMENT_SHADER,fs]]){const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS)){console.warn(g.getShaderInfoLog(o));return}g.attachShader(P,o)}g.linkProgram(P);g.useProgram(P);
+g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const l=g.getAttribLocation(P,'a');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
+const T=g.getUniformLocation(P,'T'),K=g.getUniformLocation(P,'K');let got=0;['river.jpg','river-mask.png'].forEach((u,i)=>{const im=new Image();im.onload=()=>{g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,g.createTexture());g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,im);for(const[k,v]of[[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,k,v);got++};im.src=u;g.uniform1i(g.getUniformLocation(P,'RM'[i]),i)});
+const out=[q('.u2 .riv'),q('.u1 .riv')].map(c=>[c,c.getContext('2d')]);let slow=0;river=f=>{if(got<2||g.isContextLost())return;const t0=performance.now();g.uniform1f(T,f%14400/24);out.forEach(([c,x],i)=>{if(!near(c))return;g.uniform1f(K,i);g.drawArrays(g.TRIANGLES,0,3);x.clearRect(0,0,1488,720);x.drawImage(cv,0,0,1488,720)});
+// a slower machine gets a simpler painting of the same water
+slow=performance.now()-t0>22?slow+1:Math.max(0,slow-1);if(slow>10&&cv.width>500){slow=0;cv.width/=2;cv.height/=2;g.viewport(0,0,cv.width,cv.height)}}};
+new IntersectionObserver((L,o)=>{if(!L.some(e=>e.isIntersecting))return;o.disconnect();wi.onload=()=>water(6);ci.onload=mi.onload=()=>ok++;wi.src='sewer-water.webp';if(calm)return;ci.src='cams.webp';mi.src='screens.png';flood();requestAnimationFrame(step)},{rootMargin:'1500px'}).observe(vids)}
 }
