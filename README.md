@@ -19,6 +19,6 @@ Edit `site.json`.
 2. **Issues > Labels:** add a label named `approved`.
 
 ## Art and font
-The background and the "Hot Takes" cover are original art made for this site. The title font is Orbitron, under the SIL Open Font License (`site/title-font-LICENSE.txt`). Headings use Chakra Petch and text uses Barlow, under the same license (`site/fonts`). Smooth scrolling uses Lenis, under the MIT License.
+The background and the "Hot Takes" cover are original art made for this site. The title font is Orbitron, under the SIL Open Font License (`site/title-font-LICENSE.txt`). Headings use Chakra Petch and text uses Oxanium, under the same license (`site/fonts`). Smooth scrolling uses Lenis, under the MIT License.
 
 Not affiliated with any comic, film, TV or card publisher.
