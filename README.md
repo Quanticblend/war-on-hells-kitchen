@@ -11,7 +11,7 @@ Suggestions show up in **Issues**. Add the `approved` label to put one on the si
 ## Take something down
 Close the issue. Reopen it to put it back.
 
-## Change the name, tagline or About text
+## Change the name, headline, tagline or About text
 Edit `site.json`.
 
 ## Setup, once
@@ -19,6 +19,6 @@ Edit `site.json`.
 2. **Issues > Labels:** add a label named `approved`.
 
 ## Art and font
-The background and the "Hot Takes" cover are original art made for this site. The title font is Metal Mania, under the SIL Open Font License (`site/title-font-LICENSE.txt`).
+The background and the "Hot Takes" cover are original art made for this site. The title font is Metal Mania, under the SIL Open Font License (`site/title-font-LICENSE.txt`). Headings use Chakra Petch and text uses Barlow, under the same license (`site/fonts`). Smooth scrolling uses Lenis, under the MIT License.
 
 Not affiliated with any comic, film, TV or card publisher.
