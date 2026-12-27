@@ -80,7 +80,18 @@ input:not([type=radio],[type=checkbox]),textarea{font:16px Barlow,system-ui,sans
 @media(max-width:760px){.four{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.four .s{min-height:240px}}
 @media(max-width:640px){.one,.two{grid-template-columns:minmax(0,1fr)}.lead{min-height:400px}.three{grid-template-columns:repeat(2,minmax(0,1fr))}.three .s{min-height:270px}.three .s:last-child{grid-column:1/-1}}
 </style>
-<main><div class="home w sheet"><p id="note" class="k" style="color:var(--soft);margin-bottom:10px" role="status" hidden></p>
+<style>
+.tp-b{background:radial-gradient(#0000002b 26%,transparent 28%) 0 0/16px 16px,var(--c);color:var(--k);overflow:hidden}.tp-b .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center}
+.tp-t{padding-block:36px}.tp-t h2{font-size:clamp(42px,7vw,84px);line-height:.95;text-transform:uppercase}.tp-t.long h2{font-size:clamp(32px,4.8vw,64px)}.tp-t p{font-size:19px;font-weight:500;max-width:44ch;margin:12px 0 20px}.tp-t a.go{border-color:#141414;background:#141414}.tp-t a:not(.go){background:#fff}
+.tp-a{align-self:end;display:flex;justify-content:center;height:clamp(200px,27vw,330px)}.tp-a svg{height:112%;width:auto;aspect-ratio:1;flex:0 1 auto}.tp-a svg+svg{margin-left:-12%;margin-top:26px}
+.subs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:20px}.subs a{display:flex;align-items:center;gap:14px;color:#141414;background:radial-gradient(#0000002b 26%,transparent 28%) 0 0/12px 12px,var(--c);border-radius:10px;padding:8px 18px;text-decoration:none}.subs a:hover b{text-decoration:underline}.subs svg{width:84px;height:84px;flex:none}.subs b{display:block;font:700 28px/1.05 "Barlow Condensed","Arial Narrow",sans-serif}
+.tp-e{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;background:#f0f0f0;border-radius:10px;padding:26px}.tp-e h3{font-size:30px}.more2{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.more2 a{text-decoration:none;font:700 20px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;text-align:center}.more2 a:hover{text-decoration:underline}.more2 .art{aspect-ratio:3/2;border-radius:10px;margin-bottom:8px}
+.quick [aria-current],.dd.on{box-shadow:inset 0 -4px var(--red)}
+@media(max-width:560px){.tp-b .w{grid-template-columns:minmax(0,1fr);gap:0}.tp-t{padding-block:26px 4px}.tp-a{height:180px}.subs a{padding:8px 10px;gap:8px}.subs svg{width:54px;height:54px}.subs b{font-size:22px}}
+</style>
+<main><section id="tp" hidden><div class="tp-b" id="tp-b"><div class="w"><div class="tp-t"><h2 id="tp-h"></h2><p id="tp-p"></p><div class="row"><a class="btn go" id="tp-s" target="_blank" rel="noopener">Suggest a take</a><a class="btn" id="tp-k" hidden></a></div></div><div class="tp-a" id="tp-a" aria-hidden="true"></div></div></div>
+<div class="w sheet"><div class="subs" id="tp-subs"></div><div class="one" id="tp-one"><div id="tp-lead" style="display:grid"></div><aside id="tp-aside"><h2 class="rule">Latest</h2><div class="grey" id="tp-side"></div></aside></div><div id="tp-empty"></div><section id="tp-hotw"><div class="hd"><h2 id="tp-hh">Hottest</h2></div><div class="three" id="tp-hot"></div></section><section id="tp-more"><div class="hd"><h2>More to read</h2></div><div class="more2" id="tp-m"></div></section></div></section>
+<div class="home w sheet"><p id="note" class="k" style="color:var(--soft);margin-bottom:10px" role="status" hidden></p>
 <div class="one"><div id="lead" style="display:grid"></div><aside><h2 class="rule">Latest</h2><div class="grey" id="side"></div><a class="more" href="#latest">More takes</a></aside></div><div class="four" id="four"></div>
 <section id="hottest"><div class="hd"><h2>Hottest takes</h2><a href="#latest">See all takes</a></div><div class="three" id="hot"></div></section>
 <div class="two"><section id="b-comics"><div class="hd"><h2>Comics &amp; Manga</h2><a href="#comics-manga">See more</a></div><div class="grey" id="lcomics"></div></section><section id="b-movies"><div class="hd"><h2>Entertainment</h2><a href="#entertainment">See more</a></div><div id="lmovies" style="display:grid"></div></section></div></div>
@@ -121,6 +132,20 @@ const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=
 const GROUP={'comics-manga':['Comics & Manga','comics','manga'],entertainment:['Entertainment','movies','shows'],'games-collectibles':['Games & Collectibles','cards','games']};
 const CAT={comics:['Comics','#e0241c'],manga:['Manga','#e9e4dc'],movies:['Movies','#5b8df0'],shows:['Shows','#f79abc'],cards:['Trading cards','#ffd21f'],games:['Video games','#45b8ac']},HEAT=['Mild','Spicy','Nuclear'];
 const SAMPLES=[];
+const PAGES={
+comics:['Single issues, long runs, events and everything in the longbox.'],
+manga:['Volumes worth the shelf space, and a few that are not.'],
+movies:['Opening nights, rewatches and the ones that should have stayed a trailer.'],
+shows:['Pilots, finales and whatever I binged this week.'],
+cards:['Pulls, singles, grading and cards I should not have bought.'],
+games:['What I am playing, what I finished and what I gave up on.'],
+'comics-manga':['Everything on the page, whichever side you start reading from.'],
+entertainment:['Movies and shows, from opening night to the series finale.'],
+'games-collectibles':['Things you play and things you keep in sleeves.'],
+hottest:['The spiciest takes on the site, hottest first.'],
+videos:['Takes you can watch.']};
+const XTRA={hottest:['Hottest takes','#ff8a1f'],videos:['Videos','#8fe3ee']},isPage=t=>!!(CAT[t]||GROUP[t]||XTRA[t]),nameOf=t=>(CAT[t]||GROUP[t]||XTRA[t])[0];
+const inPage=(t,p)=>t==='hottest'?true:t==='videos'?isVid(p):GROUP[t]?GROUP[t].includes(cat(p)):cat(p)===t;
 let posts=null,cur=null,site={},shown=10;const owner=false;
 const list=()=>posts||[];
 const isYt=p=>p.kind==='youtube',isVid=p=>p.kind==='video'||isYt(p),url=p=>p.media,has=p=>p.media;
@@ -139,15 +164,15 @@ function draw(){
   const A=list(),q=$('search-box').value.trim().toLowerCase(),home=topic==='all'&&!q,by=(...c)=>A.filter(p=>c.includes(cat(p)));
   document.querySelectorAll('.home').forEach(e=>e.hidden=!home);$('feed').classList.toggle('wide',!home);
   put('tabs',[['all','All'],...Object.entries(CAT).map(([k,v])=>[k,v[0]])].map(([k,n])=>`<a href="#${k==='all'?'latest':k}"${k===topic?' aria-current="true"':''}>${n}</a>`).join(''));
-  const L=A.filter(p=>(topic==='all'||(GROUP[topic]?GROUP[topic].includes(cat(p)):cat(p)===topic))&&(!q||(p.title+' '+p.body).toLowerCase().includes(q)));
-  $('head').textContent=q?'Search results':topic==='all'?'Latest':(CAT[topic]||GROUP[topic])[0];
+  const onTab=!q&&topic!=='all',TL=tabPage(A,onTab),L=onTab?TL.slice(5):A.filter(p=>!q||(p.title+' '+p.body).toLowerCase().includes(q));$('tabs').hidden=onTab||!!q;
+  $('head').textContent=q?'Search results':onTab?(topic==='hottest'?'Still hot':'Older takes'):'Latest';
   put('grid',L.slice(0,shown).map(p=>item(p,1)).join('')||`<p class="none">${q?'No takes match that search.':'No takes here yet.'}</p>`);$('seemore').hidden=L.length<=shown;
   const n=A.length,few=n<6;
   put('lead',A[0]?big(A[0],'lead'):posts?`<article class="s lead"><div class="art"><img src="background.jpg" alt=""></div><div class="cap"><h2>${owner?'Your site is ready':'First take coming soon'}</h2><p>${owner?'Post your first take and it becomes the big story right here.':'Comics, manga, movies, shows, video games and trading cards. Check back shortly.'}</p>${owner?'<button class="go" id="first">Post your first take</button>':''}</div></article>`:'<article class="s lead"><div class="cap"><p>Loading takes</p></div></article>');
   if($('first'))$('first').onclick=()=>edit();
   $('side').parentElement.hidden=n<2;$('lead').parentElement.classList.toggle('solo',n<2);
   document.querySelectorAll('a[href="#hottest"]').forEach(e=>e.hidden=few);
-  if(home)$('feed').hidden=n<2;else $('feed').hidden=false;
+  $('feed').hidden=home?n<2:onTab?!L.length:false;
   put('side',A.slice(1,5).map(p=>item(p)).join('')||'<p class="none">More takes soon.</p>');put('four',A.slice(5,9).map(p=>big(p)).join(''));
   const H=[...A].sort((a,b)=>ht(b)-ht(a)||b.created-a.created).slice(0,3).reverse();put('hot',H.map(p=>big(p)).join(''));$('hottest').hidden=few;
   const C=by('comics','manga').slice(0,3),M=by('movies','shows')[0];put('lcomics',C.map(p=>item(p)).join(''));put('lmovies',M?big(M):'');$('b-comics').hidden=few||!C.length;$('b-movies').hidden=few||!M;$('b-comics').parentElement.classList.toggle('solo',!C.length||!M);
@@ -156,14 +181,38 @@ function draw(){
   put('reel',V.length?`<div class="reel" tabindex="0" aria-label="Videos">${V.map(p=>`<figure>${player(p)}<figcaption>${esc(p.title)}</figcaption></figure>`).join('')}</div>`:`<div class="empty"><svg aria-hidden="true"><use href="#shows"/></svg><div><p>${owner?'Your uploaded videos play right here. Add one to any take.':'The first video is on its way.'}</p>${owner?'<button id="vnew">Upload a video</button>':''}</div></div>`);
   if(r!==memo.reel&&$('vnew'))$('vnew').onclick=()=>edit();
 }
+// The front page of one tab
+function tabPage(A,on){
+  $('tp').hidden=!on;
+  const grp=t=>Object.keys(GROUP).find(g=>GROUP[g].includes(t)),mark={'dd-ent':'entertainment','dd-gam':'games-collectibles'};
+  document.querySelectorAll('#qrow a').forEach(a=>a.getAttribute('href')==='#'+topic?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  for(const[b,g]of Object.entries(mark))$(b).classList.toggle('on',topic===g||GROUP[g].includes(topic));
+  document.title=(on?nameOf(topic)+' | ':'')+(site.name||"War on Hell's Kitchen");
+  if(!on)return[];
+  const t=topic,L=A.filter(p=>inPage(t,p));if(t==='hottest')L.sort((a,b)=>ht(b)-ht(a)||b.created-a.created);
+  const g=GROUP[t]?GROUP[t].slice(1):null,c=CAT[t]?CAT[t][1]:g?CAT[g[0]][1]:XTRA[t][1],n=L.length,few=t!=='hottest'&&n>=6;
+  $('tp-b').style.setProperty('--c',c);$('tp-b').style.setProperty('--k',c==='#e0241c'?'#fff':'#141414');
+  $('tp-h').textContent=nameOf(t);$('tp-h').parentElement.classList.toggle('long',nameOf(t).length>10);$('tp-p').textContent=PAGES[t][0];
+  put('tp-a',(g||[t==='videos'?'shows':t]).map(i=>i==='hottest'?'<svg viewBox="0 0 24 24"><use href="#flame" fill="#e0241c" stroke="#19130f" stroke-width=".8"/></svg>':`<svg><use href="#${i}"/></svg>`).join(''));
+  $('tp-s').href=$('new').href||'#all';$('tp-s').hidden=!$('new').getAttribute('href');
+  const kin=CAT[t]&&grp(t);$('tp-k').hidden=!kin;if(kin){$('tp-k').href='#'+kin;$('tp-k').textContent='All '+nameOf(kin).toLowerCase()}
+  const cnt=k=>A.filter(p=>cat(p)===k).length,say=k=>k===1?'1 take':k?k+' takes':'No takes yet';
+  put('tp-subs',g?g.map(k=>`<a href="#${k}" style="--c:${CAT[k][1]}"><svg aria-hidden="true"><use href="#${k}"/></svg><span><b>${CAT[k][0]}</b>${say(cnt(k))}</span></a>`).join(''):'');$('tp-subs').hidden=!g;
+  $('tp-one').hidden=!n;$('tp-one').classList.toggle('solo',n<2);$('tp-aside').hidden=n<2;
+  put('tp-lead',n?big(L[0],'lead'):'');put('tp-side',L.slice(1,5).map(p=>item(p)).join(''));$('tp-aside').querySelector('h2').textContent=t==='hottest'?'Next up':'Latest';
+  put('tp-empty',n||!posts?'':`<div class="tp-e"><div><h3>Nothing in ${esc(nameOf(t))} yet</h3><p>The first one goes right here.</p></div></div>`);
+  $('tp-hotw').hidden=!few;if(few){$('tp-hh').textContent='Hottest in '+nameOf(t).toLowerCase();put('tp-hot',[...L].sort((a,b)=>ht(b)-ht(a)||b.created-a.created).slice(0,3).reverse().map(p=>big(p)).join(''))}
+  $('tp-more').hidden=n>4;put('tp-m',Object.entries(CAT).filter(([k])=>k!==t&&!(g||[]).includes(k)).map(([k,v])=>`<a href="#${k}"><div class="art" style="--c:${v[1]}"><svg aria-hidden="true"><use href="#${k}"/></svg></div>${v[0]}</a>`).join(''));
+  return L;
+}
 $('seemore').onclick=()=>{shown+=10;draw()};
 function note(t){const n=posts?posts.length:0;$('note').textContent=t||(!posts?'Takes are slow to load. They will show up here.':owner&&site.samples&&n<10?'Preview with sample takes. Only you can see the samples. Turn them off in Edit site info.':'');$('note').hidden=!$('note').textContent}
 function route(){
   const h=location.hash.slice(1);$('menu').open=false;
   if(h.startsWith('take-')){const p=list().find(x=>x.id===h.slice(5));if(p)open(p);return}
   if($('reader').open)$('reader').close();
-  if(CAT[h]||GROUP[h]){topic=h;shown=10;draw();scrollTo(0,0)}
-  else if(h==='all'||['latest','videos','about','hottest'].includes(h)){topic='all';$('search-box').value='';shown=10;draw();h==='all'?scrollTo(0,0):$(h).scrollIntoView()}
+  if(isPage(h)){topic=h;$('search-box').value='';shown=10;draw();scrollTo(0,0)}
+  else if(h==='all'||['latest','about'].includes(h)){topic='all';$('search-box').value='';shown=10;draw();h==='all'?scrollTo(0,0):$(h).scrollIntoView()}
 }
 function open(p){cur=p;$('rt').textContent=p.title;$('rm').innerHTML=meta(p);$('rb').textContent=p.body||'';
   $('rmedia').innerHTML=has(p)?`<div class="media">${isVid(p)?player(p):`<img src="${esc(url(p))}" alt="">`}</div>`:'';
@@ -212,5 +261,5 @@ function drip(el){
 const bleed=()=>['name','fname'].forEach(i=>drip($(i)));
 document.fonts.load('40px SiteTitle').then(()=>{bleed();const w=new ResizeObserver(bleed);w.observe($('name').parentElement);w.observe($('fname').parentElement)}).catch(()=>{});
 draw();
-fetch('posts.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{posts=d.posts;site=d.site;document.title=site.name;$('new').href='https://github.com/'+d.repo+'/issues/new?template=take.yml';$('new').hidden=false;paint();note();draw();route()}).catch(()=>{posts=[];draw();note('Takes could not be loaded. Reload the page to try again.')});
+fetch('posts.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{posts=d.posts;site=d.site;document.title=site.name;$('new').href='https://github.com/'+d.repo+'/issues/new?template=take.yml';$('new').hidden=false;paint();note();draw();route();if(isPage(topic))draw()}).catch(()=>{posts=[];draw();note('Takes could not be loaded. Reload the page to try again.')});
 }</script></body></html>
