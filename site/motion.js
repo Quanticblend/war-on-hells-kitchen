@@ -9,7 +9,8 @@ const layers=[['.c0',.05,2],['.c1',.13,7],['.c2',.25,15],['.c3',.4,24],['.c4',.6
 // the street: how far each layer travels on the way down, how much it grows as you walk, and how it leans with the pointer
 const pose={y:0,w:0},topics=q('#topics'),street=q('.street'),cam=q('.cam'),floor=[['.g0',.5,.015,1],['.g1',.8,.05,3],['.g5',.84,.07,4],['.g2',.9,.1,7],['.g6',.95,.13,9],['.g3',1,.18,13],['.g4',1.32,.34,24],['.g7',.5,.12,16]].map(([s,...a])=>[q(s),...a]);
 new IntersectionObserver((L,o)=>{if(L.some(e=>e.isIntersecting)){street.classList.add('on');o.disconnect()}},{rootMargin:'1400px'}).observe(topics);
-function descend(){if(!topics.offsetParent)return;const r=topics.getBoundingClientRect(),H=innerHeight;if(r.top>H||r.bottom<0)return;
+const cloud=[...document.querySelectorAll('.cloud i')];
+function descend(){if(!topics.offsetParent)return;const r=topics.getBoundingClientRect(),H=innerHeight;if(r.top<H*1.4&&r.top>-H)cloud.forEach((e,i)=>e.style.transform=`translate3d(${(-cx*(6+i*9)).toFixed(1)}px,${((r.top/H-.5)*H*[-.1,.06,.2][i]).toFixed(1)}px,0)`);if(r.top>H||r.bottom<0)return;
   const a=clamp((H-r.top)/(H*.96)),up=1-a*a*(3-2*a),T=Math.max(0,cam.offsetHeight-H),w=clamp(-r.top/Math.max(H*.8,r.height-H));Object.assign(pose,{y:up*T,w});
   for(const[e,k,g,x]of floor)e.style.transform=`translate3d(${(-cx*x).toFixed(1)}px,${(up*T*k).toFixed(1)}px,0) scale(${(1+w*g).toFixed(4)})`}
 let mx=0,cx=0,words=[],last='';
