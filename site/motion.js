@@ -166,4 +166,9 @@ const out=[q('.u2 .riv'),q('.u1 .riv')].map(c=>[c,c.getContext('2d')]);let slow=
 // a slower machine gets a simpler painting of the same water
 slow=performance.now()-t0>22?slow+1:Math.max(0,slow-1);if(slow>10&&cv.width>500){slow=0;cv.width/=2;cv.height/=2;g.viewport(0,0,cv.width,cv.height)}}};
 new IntersectionObserver((L,o)=>{if(!L.some(e=>e.isIntersecting))return;o.disconnect();wi.onload=()=>water(6);ci.onload=mi.onload=()=>ok++;wi.src='sewer-water.webp';if(calm)return;ci.src='cams.webp';mi.src='screens.png';flood();requestAnimationFrame(step)},{rootMargin:'1500px'}).observe(vids)}
+
+// the comic shop: the rack turns on its own, 24 drawings a second, and the room leans a little as you look around
+{const c=q('#spin'),g=c.getContext('2d'),I=new Image(),L=[...document.querySelectorAll('.shop i')],sh=q('.shop');let on=0,at=-1,mx=0,x=0;const W=c.width,H=c.height,see=()=>{const b=sh.getBoundingClientRect();return b.width&&b.top<innerHeight&&b.bottom>0};
+const draw=n=>{g.clearRect(0,0,W,H);g.drawImage(I,n%12*W,(n/12|0)*H,W,H,0,0,W,H)};addEventListener('pointermove',e=>mx=e.pointerType==='touch'?0:e.clientX/innerWidth-.5,{passive:true});
+const run=t=>{requestAnimationFrame(run);if(document.hidden||!see())return;if(!on){on=1;I.onload=()=>{on=2;draw(0)};I.src='shop-rack.webp'}if(calm)return;x+=(mx-x)*.06;const r=sh.getBoundingClientRect(),v=(r.bottom-innerHeight)/innerHeight;L.forEach((e,i)=>e.style.transform=`translate3d(${(-x*[4,14,34][i]).toFixed(1)}px,${(Math.max(0,Math.min(1,v))*[0,10,46][i]).toFixed(1)}px,0)`);const f=Math.floor(t*.024)%72;if(on>1&&f!==at)draw(at=f)};requestAnimationFrame(run)}
 }
