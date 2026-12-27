@@ -41,7 +41,7 @@ if(!calm){const mark=q('.mark'),name=q('#name'),back=document.createElement('can
   mark.prepend(back);mark.append(front);back.ariaHidden=front.ariaHidden='true';
   const cars=[['car-1.webp','61,255,154',0],['car-2.webp','190,150,255',.35],['car-3.webp','236,130,255',.68]].map(([src,c,o])=>{const im=new Image();im.src=src;return{im,c,o,tail:[]}}),TAU=Math.PI*2,LAP=17000,WAVES=6;
   let W=0,H=0,A=0,tw=0,th=0,cell=46,R=1;const B=back.getContext('2d'),F=front.getContext('2d');
-  const fit=()=>{tw=name.offsetWidth;th=mark.offsetHeight;W=tw+112;H=th+20;R=Math.min(2.5,devicePixelRatio||1);for(const c of[back,front]){c.width=W*R;c.height=H*R}const small=innerWidth<=560;A=tw/2+(small?6:16);cell=small?38:50;cars.forEach(c=>c.tail=[])};
+  const fit=()=>{tw=name.offsetWidth;th=mark.offsetHeight;W=tw+112;H=th+20;R=Math.min(2.5,devicePixelRatio||1);for(const c of[back,front]){c.width=W*R;c.height=H*R}const small=innerWidth<=560;A=tw/2+(small?6:16);cell=small?42:58;cars.forEach(c=>c.tail=[])};
   new ResizeObserver(fit).observe(mark);
   const at=(u,o)=>{const a=u*TAU,w=a*WAVES/2*1+o*TAU;return{x:W/2-A*Math.cos(a),y:H/2+(th/2-7)*Math.sin(w),z:Math.cos(w),a,w}};
   const fly=t=>{if(W){for(const g of[B,F]){g.setTransform(R,0,0,R,0,0);g.clearRect(0,0,W,H)}
