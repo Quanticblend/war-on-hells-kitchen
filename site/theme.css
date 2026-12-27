@@ -85,10 +85,12 @@ html [data-page]:not([data-page=home]) .tp-e{background:#110d1fa6}
 @keyframes fly{from{transform:translateX(-240px)}to{transform:translateX(calc(100vw + 110px))}}
 /* three shadow figures hidden in the skyline. They share the city art's coordinates, so they always stand on real rooftops. */
 .sc{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-/* the Night Editor: caught in a passing searchlight, then gone */
-.beam{opacity:0;transform-origin:1500px 1130px;animation:beam 46s 5s linear infinite}@keyframes beam{0%{opacity:0;transform:rotate(-26deg)}4%{opacity:.9}8%,13%{transform:rotate(-1deg)}17%{opacity:.9}22%,100%{opacity:0;transform:rotate(24deg)}}
-.editor{opacity:0;animation:editor 46s 5s linear infinite}@keyframes editor{0%,3%{opacity:0}6%,15%{opacity:1}18%,100%{opacity:0}}
-.pg{animation:swirl 5.2s ease-in-out infinite alternate}@keyframes swirl{from{transform:translate(var(--x),var(--y)) rotate(var(--r))}to{transform:translate(calc(var(--x)*.86 + 8px),calc(var(--y) - 22px)) rotate(calc(var(--r) + 150deg))}}.p1{--x:-46px;--y:-58px;--r:-30deg;animation-delay:-0s}.p2{--x:50px;--y:-128px;--r:25deg;animation-delay:-0.5s}.p3{--x:-50px;--y:-108px;--r:60deg;animation-delay:-1s}.p4{--x:66px;--y:-52px;--r:-50deg;animation-delay:-1.5s}.p5{--x:-60px;--y:-84px;--r:10deg;animation-delay:-2s}.p6{--x:16px;--y:-156px;--r:-20deg;animation-delay:-2.5s}.p7{--x:70px;--y:-108px;--r:70deg;animation-delay:-3s}
+/* the fox keeps watch on the roof while his sign is lit */
+.beam{opacity:0;transform-origin:1500px 1130px;animation:beam 46s 4s linear infinite}@keyframes beam{0%{opacity:0;transform:rotate(-24deg)}3%{opacity:.85}7%{opacity:1;transform:rotate(1.2deg)}9%{transform:rotate(-.5deg)}11%,34%{opacity:1;transform:rotate(0)}38%{opacity:.8}43%,100%{opacity:0;transform:rotate(26deg)}}
+/* the call sign on the clouds: it flickers on once the light has settled */
+.sign{opacity:0;animation:sign 46s 4s linear infinite}@keyframes sign{0%,7%{opacity:0}7.6%{opacity:.8}8.1%{opacity:.25}8.8%{opacity:1}20%{opacity:.9}26%{opacity:1}33.5%{opacity:.95}36%,100%{opacity:0}}
+.editor{opacity:0;animation:editor 46s 4s linear infinite}@keyframes editor{0%,7%{opacity:0}10%,31%{opacity:1}35%,100%{opacity:0}}
+.guard{animation:guard 1.5s steps(12) infinite}@keyframes guard{to{transform:translateX(-3072px)}}
 /* the Lamplighter: windows come on as they pass */
 .lamp{opacity:0;animation:lamp 58s 17s linear infinite}@keyframes lamp{0%{opacity:0;transform:translate(1636px,706px)}2%{opacity:1}14%{opacity:1}16.5%,100%{opacity:0;transform:translate(1778px,706px)}}
 .step{animation:step .62s ease-in-out infinite alternate}@keyframes step{to{transform:translateY(-3px) rotate(1.5deg)}}
