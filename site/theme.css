@@ -61,8 +61,11 @@ html [data-page]:not([data-page=home]) .tp-e{background:#110d1fa6}
 .hero{position:relative;overflow:hidden;min-height:clamp(600px,86vh,840px);display:flex;flex-direction:column;justify-content:space-between;background:#07060d}
 .city{position:absolute;inset:0}.city>i{position:absolute;inset:-4% -3% 0;background-position:50% 100%;background-size:cover;background-repeat:no-repeat;will-change:transform}
 .city .c0{background-image:url(city-sky.jpg)}.city .c1{background-image:url(city-far.webp)}.city .c2{background-image:url(city-mid.webp)}.city .c3{background-image:url(city-near.webp)}
-.city>b{position:absolute;left:0;width:120px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--h,#3dff9a));animation:fly var(--d,11s) linear var(--w,0s) infinite;opacity:.9}.city>b.r{background:linear-gradient(270deg,transparent,var(--h,#a56bff));animation-direction:reverse}
-@keyframes fly{from{transform:translateX(-160px)}to{transform:translateX(calc(100vw + 160px))}}
+/* flying cars, each with a light trail */
+.city>b{position:absolute;left:0;width:var(--t);height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--h));animation:fly var(--d,11s) linear var(--w,0s) infinite;will-change:transform}.city>b.r{background:linear-gradient(270deg,transparent,var(--h));animation-direction:reverse}
+.city>b svg{position:absolute;left:calc(100% - 3px);top:50%;width:var(--s);margin-top:calc(var(--s)*-.2);overflow:visible;animation:bobcar 2.4s ease-in-out infinite alternate}.city>b.r svg{left:auto;right:calc(100% - 3px);animation-name:bobcarback}
+@keyframes bobcar{from{transform:translateY(-1.5px) rotate(-1.5deg)}to{transform:translateY(1.5px) rotate(1.5deg)}}@keyframes bobcarback{from{transform:scaleX(-1) translateY(-1.5px) rotate(-1.5deg)}to{transform:scaleX(-1) translateY(1.5px) rotate(1.5deg)}}
+@keyframes fly{from{transform:translateX(-230px)}to{transform:translateX(calc(100vw + 110px))}}
 /* three shadow figures hidden in the skyline. They share the city art's coordinates, so they always stand on real rooftops. */
 .sc{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 /* the Night Editor: caught in a passing searchlight, then gone */
