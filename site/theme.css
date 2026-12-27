@@ -42,18 +42,21 @@ html .tp-a svg{animation:float 7s ease-in-out infinite alternate;filter:none}htm
 html .band{background:linear-gradient(90deg,#07060df2,#07060db8)}html .band img{border:1px solid var(--g);box-shadow:0 0 40px #7a35e866;transition:transform .6s var(--ease)}html .band img:hover{transform:perspective(700px) rotateY(-9deg) scale(1.03)}
 #abouttext span{transition:opacity .35s}
 html dialog{border:1px solid var(--v);box-shadow:0 0 70px #7a35e880}html dialog[open]{animation:open .35s var(--ease)}
-/* Comics page: one deep purple glow behind the banner and everything under it, with a slow drifting grid below the banner that fades out as it nears it */
-html [data-page=comics] #tp{--gx:calc(50% + min(26vw,300px));--gy:150px;background:radial-gradient(150px 130px at var(--gx) var(--gy),#a56bff73,#a56bff00),radial-gradient(290px 215px at var(--gx) var(--gy),#7a35e880,#7a35e800),radial-gradient(70% 420px at 60% 560px,#4a1c9c4d,#4a1c9c00),linear-gradient(#090512,#0d0720 460px,#0a0615 1000px)}
-@media(max-width:560px){html [data-page=comics] #tp{--gx:50%;--gy:300px}}
-html [data-page=comics] .tp-b{position:relative;isolation:isolate;border-bottom:0;background:none}
-html [data-page=comics] .sheet{background:none}html [data-page=comics] #feed{background:#0a0615;box-shadow:0 0 0 100vmax #0a0615;clip-path:inset(0 -100vmax)}
-.tp-g{display:none}[data-page=comics] .tp-g{display:block;position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(transparent 10px,#000 240px,#000 calc(100% - 130px),transparent);mask-image:linear-gradient(transparent 10px,#000 240px,#000 calc(100% - 130px),transparent)}
-[data-page=comics] .tp-low{position:relative;isolation:isolate}
-.tp-g i{position:absolute;inset:-64px;background:linear-gradient(#c9a6ff3d 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,#c9a6ff3d 1px,transparent 1px) 0 0/64px 64px;animation:gridmove 24s linear infinite;will-change:transform}@keyframes gridmove{to{transform:translate3d(64px,64px,0)}}
-html [data-page=comics] #tp{position:relative;isolation:isolate}
-html [data-page=comics] #tp::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.55;background:url(grain.png) 0 0/400px;-webkit-mask-image:linear-gradient(#000 0 420px,#0009 760px,#0009 calc(100% - 200px),transparent);mask-image:linear-gradient(#000 0 420px,#0009 760px,#0009 calc(100% - 200px),transparent)}
-html [data-page=comics] .tp-a{-webkit-mask-image:linear-gradient(#000 0 58%,transparent 97%);mask-image:linear-gradient(#000 0 58%,transparent 97%)}
-html [data-page=comics] .tp-e{background:#110d1fa6}
+/* Topic pages: a slim halo in the topic's own colour behind its icon, with a slow drifting grid below the banner that fades out as it nears it */
+[data-page]{--dx:0px;--hi:color-mix(in srgb,var(--c) 38%,transparent);--lo:color-mix(in srgb,color-mix(in srgb,var(--c) 72%,#0a0615) 42%,transparent);--hi2:transparent;--lo2:transparent;--amb:color-mix(in srgb,color-mix(in srgb,var(--c) 45%,#0a0615) 34%,transparent);--b0:color-mix(in srgb,var(--c) 2%,#080510);--b1:color-mix(in srgb,var(--c) 4%,#0a0615);--b2:color-mix(in srgb,var(--c) 2%,#090612);--ln:color-mix(in srgb,color-mix(in srgb,var(--c) 60%,#fff) 20%,transparent)}
+[data-page=comics]{--hi:#a56bff73;--lo:#7a35e880;--amb:#4a1c9c4d;--b0:#090512;--b1:#0d0720;--b2:#0a0615;--ln:#c9a6ff3d}
+[data-page=comics-manga],[data-page=entertainment],[data-page=games-collectibles]{--dx:min(8vw,95px);--hi2:color-mix(in srgb,var(--c2) 38%,transparent);--lo2:color-mix(in srgb,color-mix(in srgb,var(--c2) 72%,#0a0615) 38%,transparent)}
+html [data-page]:not([data-page=home]) #tp{--gx:calc(50% + min(26vw,300px));--gy:150px;background:radial-gradient(150px 130px at calc(var(--gx) - var(--dx)) var(--gy),var(--hi),transparent),radial-gradient(290px 215px at calc(var(--gx) - var(--dx)) var(--gy),var(--lo),transparent),radial-gradient(150px 130px at calc(var(--gx) + var(--dx)) var(--gy),var(--hi2),transparent),radial-gradient(290px 215px at calc(var(--gx) + var(--dx)) var(--gy),var(--lo2),transparent),radial-gradient(70% 420px at 60% 560px,var(--amb),transparent),linear-gradient(var(--b0),var(--b1) 460px,var(--b2) 1000px)}
+@media(max-width:560px){html [data-page]:not([data-page=home]) #tp{--gx:50%;--gy:300px}}
+html [data-page]:not([data-page=home]) .tp-b{position:relative;isolation:isolate;border-bottom:0;background:none}
+html [data-page]:not([data-page=home]) .sheet{background:none}html [data-page]:not([data-page=home]) #feed{background:var(--b2);box-shadow:0 0 0 100vmax var(--b2);clip-path:inset(0 -100vmax)}
+.tp-g{display:none}[data-page]:not([data-page=home]) .tp-g{display:block;position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(transparent 10px,#000 240px,#000 calc(100% - 130px),transparent);mask-image:linear-gradient(transparent 10px,#000 240px,#000 calc(100% - 130px),transparent)}
+[data-page]:not([data-page=home]) .tp-low{position:relative;isolation:isolate}
+.tp-g i{position:absolute;inset:-64px;background:linear-gradient(var(--ln) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,var(--ln) 1px,transparent 1px) 0 0/64px 64px;animation:gridmove 24s linear infinite;will-change:transform}@keyframes gridmove{to{transform:translate3d(64px,64px,0)}}
+html [data-page]:not([data-page=home]) #tp{position:relative;isolation:isolate}
+html [data-page]:not([data-page=home]) #tp::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.55;background:url(grain.png) 0 0/400px;-webkit-mask-image:linear-gradient(#000 0 420px,#0009 760px,#0009 calc(100% - 200px),transparent);mask-image:linear-gradient(#000 0 420px,#0009 760px,#0009 calc(100% - 200px),transparent)}
+html [data-page]:not([data-page=home]) .tp-a{-webkit-mask-image:linear-gradient(#000 0 58%,transparent 97%);mask-image:linear-gradient(#000 0 58%,transparent 97%)}
+html [data-page]:not([data-page=home]) .tp-e{background:#110d1fa6}
 /* the city */
 .hero{position:relative;overflow:hidden;min-height:clamp(600px,86vh,840px);display:flex;flex-direction:column;justify-content:space-between;background:#07060d}
 .city{position:absolute;inset:0}.city>i{position:absolute;inset:-4% -3% 0;background-position:50% 100%;background-size:cover;background-repeat:no-repeat;will-change:transform}

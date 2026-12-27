@@ -198,7 +198,7 @@ function tabPage(A,on){
   if(!on)return[];
   const t=topic,L=A.filter(p=>inPage(t,p));if(t==='hottest')L.sort((a,b)=>ht(b)-ht(a)||b.created-a.created);
   const g=GROUP[t]?GROUP[t].slice(1):null,c=CAT[t]?CAT[t][1]:g?CAT[g[0]][1]:XTRA[t][1],n=L.length,few=t!=='hottest'&&n>=6;
-  $('tp-b').style.setProperty('--c',c);$('tp-b').style.setProperty('--k','#ece8ff');
+  $('tp-b').style.setProperty('--c',c);for(const[k,v]of[['--c',c],['--c2',g?CAT[g[1]][1]:c]])document.querySelector('main').style.setProperty(k,v);$('tp-b').style.setProperty('--k','#ece8ff');
   $('tp-h').textContent=nameOf(t);$('tp-h').parentElement.classList.toggle('long',nameOf(t).length>10);$('tp-p').textContent=PAGES[t][0];
   put('tp-a',(g||[t==='videos'?'shows':t]).map(i=>i==='hottest'?'<svg viewBox="0 0 24 24"><use href="#flame" fill="#7a35e8" stroke="#3dff9a" stroke-width=".5"/></svg>':`<svg style="--c:${(CAT[i]||CAT.shows)[1]};--m:${(CAT[i]||CAT.shows)[2]}"><use href="#${i}"/></svg>`).join(''));
   $('tp-s').href=$('new').href||'#all';$('tp-s').hidden=!$('new').getAttribute('href');
