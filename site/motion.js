@@ -15,7 +15,7 @@ function descend(){if(!topics.offsetParent)return;const r=topics.getBoundingClie
   for(const[e,k,g,x]of floor)e.style.transform=`translate3d(${(-cx*x).toFixed(1)}px,${(up*T*k).toFixed(1)}px,0) scale(${(1+w*g).toFixed(4)})`}
 const vids=q('#videos'),und=q('.below'),scam=q('.scam'),deep=[['.u0',.05,.03,2],['.u1',.205,.08,6],['.u4',.18,.1,8],['.u2',.22,.15,12],['.u3',.5,.34,24]].map(([s,...a])=>[q(s),...a]),crust=q('.crust'),pipes=q('.pipes');
 new IntersectionObserver((L,o)=>{if(L.some(e=>e.isIntersecting)){und.classList.add('on');o.disconnect()}},{rootMargin:'1500px'}).observe(vids);
-// down the manhole: the cut ground scrolls with the page, the big pipes rush past it, and the hideout settles into place underneath
+// down the manhole: the cut ground scrolls with the page, the close pipes rush past it, and the hideout settles into place underneath
 function sink(){if(!vids.offsetParent)return;const r=vids.getBoundingClientRect(),H=innerHeight;if(r.top>H*1.1||r.bottom<0)return;crust.style.transform=`translate3d(${(-cx*13).toFixed(1)}px,0,0)`;pipes.style.transform=`translate3d(${(-cx*30).toFixed(1)}px,${(r.top*.3).toFixed(1)}px,0) scale(1.06)`;
   const a=clamp((H-r.top)/(H*2)),up=1-a*a*(3-2*a),w=clamp((-r.top-H*.7)/Math.max(H*.6,r.height-H*1.7)),pan=innerWidth<900?Math.max(0,(scam.offsetWidth*.96-innerWidth)/2)*(1-2*(e=>e*e*(3-2*e))(clamp((w-.12)/.8)))*.86:0;
   for(const[e,k,g,x]of deep)e.style.transform=`translate3d(${(pan-cx*x).toFixed(1)}px,${(up*H*k*1.3).toFixed(1)}px,0) scale(${(1+w*g).toFixed(4)})`}
