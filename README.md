@@ -1,4 +1,4 @@
-# War on Hell's Kitchen
+# Park Row Panel
 
 A fan site for takes on comics, manga, movies, shows, video games and trading cards.
 

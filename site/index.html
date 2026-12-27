@@ -1,15 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>War on Hell's Kitchen</title>
+<title>Park Row Panel</title>
 <meta name="description" content="Loud opinions on comics, manga, movies, shows, video games and trading cards.">
 <meta name="theme-color" content="#07060d"><meta name="color-scheme" content="dark"><style>html{background:#07060d;color-scheme:dark}</style>
 <link rel="stylesheet" href="theme.css">
 <style>
 @font-face{font-family:SiteTitle;src:url(title-font.woff2) format("woff2");font-display:swap}
 #name,#fname{color:#fff;-webkit-text-stroke:.03em #fff}
-.bar h1,footer div:first-child{position:relative;isolation:isolate}.bar h1{padding-bottom:.24em}
-.drip{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-footer #fname{line-height:1.8!important}
+.bar h1,footer div:first-child{position:relative;isolation:isolate}
 @media(max-width:640px){footer .w div:first-child{grid-column:1/-1}footer .w{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 #name,#fname{font-family:SiteTitle,"Chakra Petch","Arial Narrow",sans-serif!important;font-weight:400!important;text-transform:none;line-height:1.3!important}
 :root,:root[data-theme]{color-scheme:dark!important;--bg:#07060d;--ink:#ece8ff;--soft:#a9a1c6;--panel:#110d1f;--line:#2f2650;--red:#7a35e8;--blue:#3dff9a;--yel:#3dff9a}
@@ -58,7 +56,7 @@ input:not([type=radio],[type=checkbox]),textarea{font:16px Barlow,system-ui,sans
 @media(max-width:640px){.top{position:static}}
 </style>
 <header class="top"><div class="bar w"><details id="menu"><summary aria-label="Menu"><svg viewBox="0 0 26 20" aria-hidden="true"><path d="M0 2h26M0 10h26M0 18h26"/></svg></summary><nav data-lenis-prevent><a href="#all">Home</a><a href="#comics">Comics</a><a href="#manga">Manga</a><a href="#entertainment">Entertainment</a><div class="subm"><a href="#movies">Movies</a><a href="#shows">Shows</a></div><a href="#games-collectibles">Games &amp; Collectibles</a><div class="subm"><a href="#cards">Trading cards</a><a href="#games">Video games</a></div><a href="#videos">Videos</a><a href="#about">About</a></nav></details>
-<h1><a href="#all" id="name">War on Hell's Kitchen</a></h1><input id="search-box" type="search" placeholder="Search takes" aria-label="Search takes"><a class="btn go" id="new" target="_blank" rel="noopener" hidden>Suggest a take</a></div>
+<h1><a href="#all" id="name">Park Row Panel</a></h1><input id="search-box" type="search" placeholder="Search takes" aria-label="Search takes"><a class="btn go" id="new" target="_blank" rel="noopener" hidden>Suggest a take</a></div>
 <nav class="quick" aria-label="Sections"><div class="w" id="qrow"><a href="#all">Home</a><a href="#comics">Comics</a><a href="#manga">Manga</a><button class="dd" id="dd-ent" aria-expanded="false" aria-controls="m-ent">Entertainment</button><button class="dd" id="dd-gam" aria-expanded="false" aria-controls="m-gam">Games &amp; Collectibles</button><a href="#hottest">Hottest takes</a><a href="#videos">Videos</a><a href="#about">About</a></div><div class="drop" id="m-ent" hidden><a href="#entertainment">All entertainment</a><a href="#movies">Movies</a><a href="#shows">Shows</a></div><div class="drop" id="m-gam" hidden><a href="#games-collectibles">All games &amp; collectibles</a><a href="#cards">Trading cards</a><a href="#games">Video games</a></div></nav></header>
 
 <style>
@@ -120,7 +118,7 @@ input:not([type=radio],[type=checkbox]),textarea{font:16px Barlow,system-ui,sans
 footer{background:#0a0814;color:#fff;padding-block:30px}footer .w{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:20px 30px}footer b{font:700 34px/1.1 "Chakra Petch",sans-serif;text-transform:uppercase}footer a{display:block;padding:7px 0;text-decoration:none}footer a:hover{text-decoration:underline}footer small{grid-column:1/-1;font-size:14px;color:#d0d0d0;border-top:1px solid var(--line);padding-top:14px}
 </style>
 <section class="w sheet" id="feed" style="padding-top:0"><div class="hd" id="latest" style="margin-top:0;padding-top:14px"><h2 id="head">Latest</h2></div><nav class="pills" id="tabs" aria-label="Topics"></nav><div class="cols"><div><div id="grid"></div><button id="seemore" style="margin-top:18px">See more</button></div><aside class="side2" id="trend"><h2>Games &amp; Collectibles</h2><div id="tlist"></div></aside></div></section></main>
-<footer><div class="w"><div><b id="fname">War on Hell's Kitchen</b></div><div><a href="#all">Home</a><a href="#comics">Comics</a><a href="#manga">Manga</a><a href="#movies">Movies</a><a href="#shows">Shows</a></div><div><a href="#cards">Trading cards</a><a href="#games">Video games</a></div><div><a href="#videos">Videos</a><a href="#hottest">Hottest takes</a><a href="#about">About</a></div><small>An independent fan site. Not affiliated with any comic, film, TV or card publisher.</small></div></footer>
+<footer><div class="w"><div><b id="fname">Park Row Panel</b></div><div><a href="#all">Home</a><a href="#comics">Comics</a><a href="#manga">Manga</a><a href="#movies">Movies</a><a href="#shows">Shows</a></div><div><a href="#cards">Trading cards</a><a href="#games">Video games</a></div><div><a href="#videos">Videos</a><a href="#hottest">Hottest takes</a><a href="#about">About</a></div><small>An independent fan site. Not affiliated with any comic, film, TV or card publisher.</small></div></footer>
 
 <style>
 dialog{width:min(760px,calc(100% - 24px));max-height:92vh;padding:0;border:5px solid #05040b;background:var(--panel);color:var(--ink);overflow:auto}dialog::backdrop{background:#05040bc9}
@@ -195,7 +193,7 @@ function tabPage(A,on){
   const grp=t=>Object.keys(GROUP).find(g=>GROUP[g].includes(t)),mark={'dd-ent':'entertainment','dd-gam':'games-collectibles'};
   document.querySelectorAll('#qrow a').forEach(a=>a.getAttribute('href')==='#'+topic?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   for(const[b,g]of Object.entries(mark))$(b).classList.toggle('on',topic===g||GROUP[g].includes(topic));
-  document.title=(on?nameOf(topic)+' | ':'')+(site.name||"War on Hell's Kitchen");
+  document.title=(on?nameOf(topic)+' | ':'')+(site.name||"Park Row Panel");
   if(!on)return[];
   const t=topic,L=A.filter(p=>inPage(t,p));if(t==='hottest')L.sort((a,b)=>ht(b)-ht(a)||b.created-a.created);
   const g=GROUP[t]?GROUP[t].slice(1):null,c=CAT[t]?CAT[t][1]:g?CAT[g[0]][1]:XTRA[t][1],n=L.length,few=t!=='hottest'&&n>=6;
@@ -228,46 +226,12 @@ function open(p){cur=p;$('rt').textContent=p.title;$('rm').innerHTML=meta(p);$('
   if(!$('reader').open)$('reader').showModal()}
 $('reader').addEventListener('close',()=>{$('rmedia').innerHTML='';if(location.hash.startsWith('#take-'))history.replaceState(null,'','#'+topic)});
 $('rclose').onclick=()=>$('reader').close();
-function paint(){if(site.name){$('name').textContent=$('fname').textContent=site.name;if(document.fonts.check('40px SiteTitle'))bleed()}if(site.tagline!=null)$('tag').textContent=site.tagline;if(site.about!=null)$('abouttext').textContent=site.about}
+function paint(){if(site.name){$('name').textContent=$('fname').textContent=site.name;}if(site.tagline!=null)$('tag').textContent=site.tagline;if(site.about!=null)$('abouttext').textContent=site.about}
 const drops=[['dd-ent','m-ent'],['dd-gam','m-gam']],shut=()=>drops.forEach(([b,m])=>{$(m).hidden=true;$(b).setAttribute('aria-expanded','false')});
 drops.forEach(([b,m])=>$(b).onclick=()=>{const was=$(m).hidden;shut();if(!was)return;const B=$(b).getBoundingClientRect(),W=document.documentElement.clientWidth;$(m).hidden=false;$(m).style.left=Math.max(0,Math.min(B.left,W-$(m).offsetWidth))+'px';$(b).setAttribute('aria-expanded','true')});
 addEventListener('click',e=>{if(!e.target.closest('.dd')&&!e.target.closest('.drop'))shut();if(e.target.closest('.drop a'))shut()});
 addEventListener('keydown',e=>{if(e.key==='Escape'){const o=drops.find(([,m])=>!$(m).hidden);shut();if(o)$(o[0]).focus()}});addEventListener('resize',shut);$('qrow').addEventListener('scroll',shut);
 $('search-box').oninput=draw;addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&(isPage(h)||h==='all'))document.startViewTransition(route);else route()});
-// Blood poured over the title: finds the top edge of every letter, coats it, then runs drips down the solid strokes.
-const tops={};
-function letterTops(ch){
-  if(tops[ch])return tops[ch];
-  const S=160,c=document.createElement('canvas');c.width=S*2;c.height=S*2;const x=c.getContext('2d',{willReadFrequently:true});
-  x.font=S+'px SiteTitle';x.fillText(ch,20,S*1.3);const d=x.getImageData(0,0,c.width,c.height).data,ink=(i,y)=>d[(y*c.width+i)*4+3]>=128,runs=[];let r=null;
-  for(let i=0;i<c.width;i++){let y=0;while(y<c.height&&!ink(i,y))y++;
-    const ok=y<S*.75;let e=y;while(ok&&e<c.height&&ink(i,e))e++;
-    if(ok&&r&&Math.abs(y-r.y[r.y.length-1])<S*.07){r.y.push(y);r.e.push(e)}else{r=ok?{a:i,y:[y],e:[e]}:null;if(r)runs.push(r)}}
-  const at=(v,t)=>v[Math.min(v.length-1,Math.max(0,Math.round(t*S)))];
-  return tops[ch]=runs.filter(r=>r.y.length>S*.07).map(r=>({a:(r.a-20)/S,w:r.y.length/S,top:t=>(at(r.y,t)-S*1.3)/S,
-    // the solid column nearest t, and how far the ink runs down it
-    best:(t,z)=>{let b=t,m=-1;for(let q=Math.max(.05,t-z);q<=Math.min(r.y.length/S-.05,t+z);q+=.0125){const n=Math.min(at(r.e,q-.035)-at(r.y,q-.035),at(r.e,q+.035)-at(r.y,q+.035))/S-Math.abs(q-t)*.4;if(n>m){m=n;b=q}}return[b,(at(r.e,b)-at(r.y,b))/S]}}))
-}
-const LEN=[.62,1.24,.42,.85,.34,1.18,.55,.95,.38,1.28,.7];
-function drip(el){
-  const box=el.parentElement,B=box.getBoundingClientRect(),em=parseFloat(getComputedStyle(el).fontSize),node=el.firstChild;
-  box.querySelectorAll('.drip').forEach(s=>s.remove());if(!node||!B.width)return;
-  const m=document.createElement('canvas').getContext('2d');m.font=em+'px SiteTitle';const f=m.measureText('H'),asc=f.fontBoundingBoxAscent,g=document.createRange();
-  let p='',k=0;const n=v=>v.toFixed(2);
-  [...node.data].forEach((ch,i)=>{if(!ch.trim())return;g.setStart(node,i);g.setEnd(node,i+1);const q=g.getClientRects()[0];if(!q)return;
-    const ox=q.left-B.left,base=q.top-B.top+asc;
-    letterTops(ch).forEach(r=>{
-      const N=r.w<.3?1:r.w<.55?2:3,X=t=>ox+(r.a+t)*em,T=t=>base+r.top(t)*em,D=.13*em;
-      p+=`M${n(X(0))} ${n(T(0)-.01*em)}V${n(T(0)+D)}`;
-      for(let j=0;j<N;j++){
-        const[t,ink]=r.best(r.w*(j+.5)/N,r.w/N*.3);let L=LEN[k++%LEN.length];L=ink<.9?Math.min(L,Math.max(.24,ink-.06)):L;L=L*em-D;
-        const c=X(t),y=T(t)+D,h=Math.min(.042,r.w/N*.28)*em,b=h*1.4,z=Math.min(.17*em,L*.45),e=j===N-1?r.w:r.w*(j+1)/N;
-        p+=`Q${n(c-h)} ${n(y+.02*em)} ${n(c-h)} ${n(y+z)}L${n(c-h*.85)} ${n(y+Math.max(z,L-b*2.4))}Q${n(c-b)} ${n(y+L-b*1.6)} ${n(c-b)} ${n(y+L-b)}A${n(b)} ${n(b)} 0 0 0 ${n(c+b)} ${n(y+L-b)}Q${n(c+b)} ${n(y+L-b*1.6)} ${n(c+h*.85)} ${n(y+Math.max(z,L-b*2.4))}L${n(c+h)} ${n(y+z)}Q${n(c+h)} ${n(y+.02*em)} ${n(X(e))} ${n(T(e)+D-(j<N-1?.03*em:0))}`}
-      for(let q=r.w;q>0;q-=.02)p+=`L${n(X(q))} ${n(T(q)-.01*em)}`;p+='Z'})});
-  box.insertAdjacentHTML('beforeend',`<svg class="drip" aria-hidden="true"><path fill="#7d0a10" transform="translate(${.022*em},${.028*em})" d="${p}"/><path fill="#e5202b" d="${p}"/></svg>`)
-}
-const bleed=()=>['name','fname'].forEach(i=>drip($(i)));
-document.fonts.load('40px SiteTitle').then(()=>{bleed();const w=new ResizeObserver(bleed);w.observe($('name').parentElement);w.observe($('fname').parentElement)}).catch(()=>{});
 draw();
 fetch('posts.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{posts=d.posts;site=d.site;document.title=site.name;$('new').href='https://github.com/'+d.repo+'/issues/new?template=take.yml';$('new').hidden=false;$('hero-s').href=$('new').href;$('hero-s').hidden=false;if(site.headline)$('headline').textContent=site.headline;paint();note();draw();route();if(isPage(topic))draw()}).catch(()=>{posts=[];draw();note('Takes could not be loaded. Reload the page to try again.')});
 }</script></body></html>
