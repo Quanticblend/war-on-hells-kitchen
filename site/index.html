@@ -58,7 +58,7 @@ input:not([type=radio],[type=checkbox]),textarea{font:16px Barlow,system-ui,sans
 </style>
 <header class="top"><div class="bar w"><details id="menu"><summary aria-label="Menu"><svg viewBox="0 0 26 20" aria-hidden="true"><path d="M0 2h26M0 10h26M0 18h26"/></svg></summary><nav data-lenis-prevent><a href="#all">Home</a><a href="#comics">Comics</a><a href="#manga">Manga</a><a href="#entertainment">Entertainment</a><div class="subm"><a href="#movies">Movies</a><a href="#shows">Shows</a></div><a href="#games-collectibles">Games &amp; Collectibles</a><div class="subm"><a href="#cards">Trading cards</a><a href="#games">Video games</a></div><a href="#videos">Videos</a><a href="#about">About</a></nav></details>
 <h1><a href="#all" id="name">War on Hell's Kitchen</a></h1><input id="search-box" type="search" placeholder="Search takes" aria-label="Search takes"><a class="btn go" id="new" target="_blank" rel="noopener" hidden>Suggest a take</a></div>
-<nav class="quick" aria-label="Sections"><div class="w" id="qrow"><a href="#comics">Comics</a><a href="#manga">Manga</a><button class="dd" id="dd-ent" aria-expanded="false" aria-controls="m-ent">Entertainment</button><button class="dd" id="dd-gam" aria-expanded="false" aria-controls="m-gam">Games &amp; Collectibles</button><a href="#hottest">Hottest takes</a><a href="#videos">Videos</a><a href="#about">About</a></div><div class="drop" id="m-ent" hidden><a href="#entertainment">All entertainment</a><a href="#movies">Movies</a><a href="#shows">Shows</a></div><div class="drop" id="m-gam" hidden><a href="#games-collectibles">All games &amp; collectibles</a><a href="#cards">Trading cards</a><a href="#games">Video games</a></div></nav></header>
+<nav class="quick" aria-label="Sections"><div class="w" id="qrow"><a href="#all">Home</a><a href="#comics">Comics</a><a href="#manga">Manga</a><button class="dd" id="dd-ent" aria-expanded="false" aria-controls="m-ent">Entertainment</button><button class="dd" id="dd-gam" aria-expanded="false" aria-controls="m-gam">Games &amp; Collectibles</button><a href="#hottest">Hottest takes</a><a href="#videos">Videos</a><a href="#about">About</a></div><div class="drop" id="m-ent" hidden><a href="#entertainment">All entertainment</a><a href="#movies">Movies</a><a href="#shows">Shows</a></div><div class="drop" id="m-gam" hidden><a href="#games-collectibles">All games &amp; collectibles</a><a href="#cards">Trading cards</a><a href="#games">Video games</a></div></nav></header>
 
 <style>
 .s{position:relative;border-radius:10px;overflow:hidden;background:#000;color:#fff;display:flex;align-items:flex-end}
@@ -96,9 +96,7 @@ input:not([type=radio],[type=checkbox]),textarea{font:16px Barlow,system-ui,sans
 <div class="w say"><h2 id="headline">Loud opinions</h2><p>Comics, manga, movies, shows, video games and trading cards.<span id="soon" hidden> First take coming soon.</span></p><div class="row"><a class="btn go" id="hero-s" target="_blank" rel="noopener" hidden>Suggest a take</a><a class="btn" href="#about">About this site</a></div></div>
 <div class="w"><nav class="strip" id="strip" aria-label="Topics"></nav></div></section>
 <div class="home w sheet" id="top"><p id="note" class="k" style="color:var(--soft);margin-bottom:10px" role="status" hidden></p>
-<div class="one"><div id="lead" style="display:grid"></div><aside><h2 class="rule">Latest</h2><div class="grey" id="side"></div><a class="more" href="#latest">More takes</a></aside></div><div class="four" id="four"></div>
-<section id="hottest"><div class="hd"><h2>Hottest takes</h2><a href="#latest">See all takes</a></div><div class="three" id="hot"></div></section>
-<div class="two"><section id="b-comics"><div class="hd"><h2>Comics &amp; Manga</h2><a href="#comics-manga">See more</a></div><div class="grey" id="lcomics"></div></section><section id="b-movies"><div class="hd"><h2>Entertainment</h2><a href="#entertainment">See more</a></div><div id="lmovies" style="display:grid"></div></section></div></div>
+<div class="one"><div id="lead" style="display:grid"></div><aside><h2 class="rule">Latest</h2><div class="grey" id="side"></div><a class="more" href="#latest">More takes</a></aside></div></div>
 
 <style>
 .band{background:#0d090fb8;color:#fff;padding-block:40px}.band .w{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:36px;align-items:center}.band h2{font-size:clamp(30px,4vw,44px)}.band #tag{font-size:20px;font-weight:700;margin:8px 0 12px}.band #abouttext{font-size:17px;max-width:62ch;white-space:pre-line;margin-bottom:18px}.band img{width:190px;border:4px solid #fff;border-radius:6px}
@@ -106,6 +104,8 @@ input:not([type=radio],[type=checkbox]),textarea{font:16px Barlow,system-ui,sans
 .reel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.reel figure{flex:0 0 min(84%,350px);scroll-snap-align:start;margin:0}.reel video{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px}.reel figcaption{font:700 20px/1.15 "Chakra Petch",sans-serif;margin-top:8px}
 .empty{display:flex;align-items:center;gap:24px;background:var(--panel);color:#fff;border-radius:10px;padding:20px 26px}.empty svg{width:130px;height:130px;flex:none}.empty p{font-size:18px;margin-bottom:12px}
 </style>
+<section class="home panel" id="topics"><div class="w"><h2 class="light" id="topics-h">The top takes from every corner of the site</h2><div class="rail" id="rail"><svg id="rail-s" aria-hidden="true"><path class="under"/><path class="over" pathLength="1"/></svg><div id="tt"></div></div></div></section>
+<section class="home panel" id="videos"><div class="w"><div class="hd vh"><h2 class="light">Press play</h2><a href="#videos" id="v-all" hidden>All videos</a></div><div id="reel"></div></div></section>
 <section class="home band" id="about"><div class="w"><div><h2>About this site</h2><p id="tag">Loud opinions on comics, manga, movies, shows, video games and trading cards.</p><p id="abouttext">This is where I say what I really think about the comics on my pull list, whatever I just watched, and the cards I should not have bought. Disagreeing is encouraged.</p><p id="how" style="font-size:16px">Got a take? Suggest one with a free GitHub account. It goes up here once it is approved.</p></div><img src="cover.jpg" alt="A made-up comic cover: Hot Takes number 1, with an angry popcorn tub in front of flames"></div></section>
 
 <style>
@@ -118,9 +118,8 @@ input:not([type=radio],[type=checkbox]),textarea{font:16px Barlow,system-ui,sans
 @media(max-width:640px){.cols{grid-template-columns:minmax(0,1fr)}#grid .cut{-webkit-line-clamp:2}}
 footer{background:#0a0814;color:#fff;padding-block:30px}footer .w{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:20px 30px}footer b{font:700 34px/1.1 "Chakra Petch",sans-serif;text-transform:uppercase}footer a{display:block;padding:7px 0;text-decoration:none}footer a:hover{text-decoration:underline}footer small{grid-column:1/-1;font-size:14px;color:#d0d0d0;border-top:1px solid var(--line);padding-top:14px}
 </style>
-<section class="home w sheet" id="videos" style="padding-top:0"><div class="hd" style="margin-top:0;padding-top:26px"><h2>Watch now</h2></div><div id="reel"></div></section>
 <section class="w sheet" id="feed" style="padding-top:0"><div class="hd" id="latest" style="margin-top:0;padding-top:14px"><h2 id="head">Latest</h2></div><nav class="pills" id="tabs" aria-label="Topics"></nav><div class="cols"><div><div id="grid"></div><button id="seemore" style="margin-top:18px">See more</button></div><aside class="side2" id="trend"><h2>Games &amp; Collectibles</h2><div id="tlist"></div></aside></div></section></main>
-<footer><div class="w"><div><b id="fname">War on Hell's Kitchen</b></div><div><a href="#comics">Comics</a><a href="#manga">Manga</a><a href="#movies">Movies</a><a href="#shows">Shows</a></div><div><a href="#cards">Trading cards</a><a href="#games">Video games</a></div><div><a href="#videos">Videos</a><a href="#hottest">Hottest takes</a><a href="#about">About</a></div><small>An independent fan site. Not affiliated with any comic, film, TV or card publisher.</small></div></footer>
+<footer><div class="w"><div><b id="fname">War on Hell's Kitchen</b></div><div><a href="#all">Home</a><a href="#comics">Comics</a><a href="#manga">Manga</a><a href="#movies">Movies</a><a href="#shows">Shows</a></div><div><a href="#cards">Trading cards</a><a href="#games">Video games</a></div><div><a href="#videos">Videos</a><a href="#hottest">Hottest takes</a><a href="#about">About</a></div><small>An independent fan site. Not affiliated with any comic, film, TV or card publisher.</small></div></footer>
 
 <style>
 dialog{width:min(760px,calc(100% - 24px));max-height:92vh;padding:0;border:5px solid #05040b;background:var(--panel);color:var(--ink);overflow:auto}dialog::backdrop{background:#05040bc9}
@@ -179,13 +178,15 @@ function draw(){
   $('side').parentElement.hidden=n<2;$('lead').parentElement.classList.toggle('solo',n<2);
   document.querySelectorAll('a[href="#hottest"]').forEach(e=>e.hidden=few);
   $('feed').hidden=home?n<2:onTab?!L.length:false;
-  put('side',A.slice(1,5).map(p=>item(p)).join('')||'<p class="none">More takes soon.</p>');put('four',A.slice(5,9).map(p=>big(p)).join(''));
-  const H=[...A].sort((a,b)=>ht(b)-ht(a)||b.created-a.created).slice(0,3).reverse();put('hot',H.map(p=>big(p)).join(''));$('hottest').hidden=few;$('top').hidden=!home||!!posts&&!n&&$('note').hidden;$('lead').parentElement.hidden=!!posts&&!n;$('soon').hidden=!posts||!!n;dispatchEvent(new Event('drawn'));
-  const C=by('comics','manga').slice(0,3),M=by('movies','shows')[0];put('lcomics',C.map(p=>item(p)).join(''));put('lmovies',M?big(M):'');$('b-comics').hidden=few||!C.length;$('b-movies').hidden=few||!M;$('b-comics').parentElement.classList.toggle('solo',!C.length||!M);
+  put('side',A.slice(1,5).map(p=>item(p)).join('')||'<p class="none">More takes soon.</p>');
+  $('top').hidden=!home||!!posts&&!n&&$('note').hidden;$('lead').parentElement.hidden=!!posts&&!n;$('soon').hidden=!posts||!!n;
+  // one row for every topic, hottest take first
+  put('tt',Object.entries(CAT).map(([k,v])=>{const T=by(k).sort((a,b)=>ht(b)-ht(a)||b.created-a.created),sty=`--c:${v[1]};--m:${v[2]}`,ic=`<svg aria-hidden="true"><use href="#${k}"/></svg>`;
+    return `<article class="tt" style="${sty}"><a class="node" href="#${k}" tabindex="-1" aria-hidden="true">${ic}</a><div class="tt-b"><div class="hd"><h3>${v[0]}</h3><a href="#${k}">${T.length>1?`All ${T.length} takes`:'Open '+v[0].toLowerCase()}</a></div>${T.length?`<div class="tt-g${T.length<2?' solo':''}">${big(T[0])}${T.length>1?`<div class="grey">${T.slice(1,4).map(p=>item(p)).join('')}</div>`:''}</div>`:`<a class="tt-e" href="#${k}"><span>${PAGES[k][0]}</span><b>${posts?'First take coming soon':'Loading'}</b></a>`}</div></article>`}).join(''));
   const T=by('cards','games').slice(0,5);put('tlist',T.map(p=>item(p)).join(''));$('trend').hidden=n<4||!T.length;$('feed').classList.toggle('wide',!home||$('trend').hidden);
-  const V=(posts||[]).filter(isVid),r=memo.reel;if(!V.length&&!owner)$('videos').hidden=true;document.querySelectorAll('a[href="#videos"]').forEach(e=>e.hidden=!V.length&&!owner);
-  put('reel',V.length?`<div class="reel" tabindex="0" aria-label="Videos">${V.map(p=>`<figure>${player(p)}<figcaption>${esc(p.title)}</figcaption></figure>`).join('')}</div>`:`<div class="empty"><svg aria-hidden="true" style="--c:#a56bff;--m:#3dff9a"><use href="#shows"/></svg><div><p>${owner?'Your uploaded videos play right here. Add one to any take.':'The first video is on its way.'}</p>${owner?'<button id="vnew">Upload a video</button>':''}</div></div>`);
-  if(r!==memo.reel&&$('vnew'))$('vnew').onclick=()=>edit();
+  const V=(posts||[]).filter(isVid),r=memo.reel;$('v-all').hidden=V.length<2;document.querySelectorAll('a[href="#videos"]').forEach(e=>e.hidden=!V.length&&!owner);
+  put('reel',V.length?`<div class="vgrid${V.length<2?' solo':''}"><figure>${player(V[0])}<figcaption><a href="#take-${esc(V[0].id)}">${esc(V[0].title)}</a></figcaption></figure>${V.length>1?`<div class="grey">${V.slice(1,5).map(p=>item(p)).join('')}</div>`:''}</div>`:`<div class="empty"><svg aria-hidden="true" style="--c:#a56bff;--m:#3dff9a"><use href="#shows"/></svg><div><p>${owner?'Your uploaded videos play right here. Add one to any take.':'The first video is on its way.'}</p>${owner?'<button id="vnew">Upload a video</button>':''}</div></div>`);
+  dispatchEvent(new Event('drawn'));
 }
 // The front page of one tab
 function tabPage(A,on){
@@ -218,7 +219,7 @@ function route(){
   if(h.startsWith('take-')){const p=list().find(x=>x.id===h.slice(5));if(p)open(p);return}
   if($('reader').open)$('reader').close();
   if(isPage(h)){topic=h;$('search-box').value='';shown=10;draw();glide(0)}
-  else if(h==='all'||['latest','about'].includes(h)){topic='all';$('search-box').value='';shown=10;draw();h==='all'?glide(0):glide($(h))}
+  else if(h==='all'||['latest','about','topics'].includes(h)){topic='all';$('search-box').value='';shown=10;draw();h==='all'?glide(0):glide($(h))}
 }
 function open(p){cur=p;$('rt').textContent=p.title;$('rm').innerHTML=meta(p);$('rb').textContent=p.body||'';
   $('rmedia').innerHTML=has(p)?`<div class="media">${isVid(p)?player(p):`<img src="${esc(url(p))}" alt="">`}</div>`:'';
