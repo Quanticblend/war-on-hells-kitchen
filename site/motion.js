@@ -7,10 +7,10 @@ if(!calm&&window.Lenis){lenis=new Lenis({lerp:.1,wheelMultiplier:1});const f=t=>
 window.glide=y=>(lenis?.resize(),typeof y==='number')?(lenis?lenis.scrollTo(y,{immediate:true,force:true}):scrollTo(0,y)):(lenis?lenis.scrollTo(y,{offset:-120}):y.scrollIntoView());
 const layers=[['.c0',.05,2],['.c1',.13,7],['.c2',.25,15],['.c3',.4,24],['.c4',.62,44],['.m1',.19,11],['.m2',.32,19],['.m3',.5,32]].map(([s,k,x])=>[q(s),k,x]);
 // the street: how far each layer travels on the way down, how much it grows as you walk, and how it leans with the pointer
-const topics=q('#topics'),street=q('.street'),cam=q('.cam'),floor=[['.g0',.42,.015,1],['.g1',.62,.05,3],['.g5',.7,.07,4],['.g2',.8,.1,7],['.g6',.88,.13,9],['.g3',1,.18,13],['.g4',1.32,.34,24],['.g7',.5,.12,16]].map(([s,...a])=>[q(s),...a]);
+const pose={y:0,w:0},topics=q('#topics'),street=q('.street'),cam=q('.cam'),floor=[['.g0',.5,.015,1],['.g1',.8,.05,3],['.g5',.84,.07,4],['.g2',.9,.1,7],['.g6',.95,.13,9],['.g3',1,.18,13],['.g4',1.32,.34,24],['.g7',.5,.12,16]].map(([s,...a])=>[q(s),...a]);
 new IntersectionObserver((L,o)=>{if(L.some(e=>e.isIntersecting)){street.classList.add('on');o.disconnect()}},{rootMargin:'1400px'}).observe(topics);
 function descend(){if(!topics.offsetParent)return;const r=topics.getBoundingClientRect(),H=innerHeight;if(r.top>H||r.bottom<0)return;
-  const a=clamp((H*.85-r.top)/(H*1.35)),up=1-a*a*(3-2*a),T=Math.max(0,cam.offsetHeight-H),w=clamp((-r.top-H*.4)/Math.max(H*.8,r.height-H*.9));
+  const a=clamp((H-r.top)/(H*.96)),up=1-a*a*(3-2*a),T=Math.max(0,cam.offsetHeight-H),w=clamp(-r.top/Math.max(H*.8,r.height-H));Object.assign(pose,{y:up*T,w});
   for(const[e,k,g,x]of floor)e.style.transform=`translate3d(${(-cx*x).toFixed(1)}px,${(up*T*k).toFixed(1)}px,0) scale(${(1+w*g).toFixed(4)})`}
 let mx=0,cx=0,words=[],last='';
 function split(){const p=q('#abouttext'),t=p.textContent;if(calm||t===last&&words.length)return;last=t;
@@ -62,9 +62,11 @@ if(!calm){const mark=q('.mark'),name=q('#name'),back=document.createElement('can
     requestAnimationFrame(fly)};requestAnimationFrame(fly)}
 
 // Park Row's traffic, live in 3D: every car holds one lane and one height and flies dead straight. Then the wet road
-if(!calm){const three=document.createElement('canvas'),wet=document.createElement('canvas');three.className='cars';wet.className='wet';q('.g3').append(wet,three);
+if(!calm){const three=document.createElement('canvas'),wet=document.createElement('canvas');three.className='cars';wet.className='wet';q('.g3').append(wet);q('.g4').before(three);
+  // the street is painted in layers; a car belongs to whichever one it is passing through, and slides from one to the next
+  const NODE=[[11,1,.18,13],[21,.9,.1,7],[42,.8,.05,3]],lie=z=>{let a=NODE[0],b=a,f=0;if(z>=42)a=b=NODE[2];else if(z>11){const i=z>21?1:0;a=NODE[i];b=NODE[i+1];f=Math.log(z/a[0])/Math.log(b[0]/a[0])}return[1,2,3].map(i=>a[i]+(b[i]-a[i])*f)};
   // which model, lane, height, direction, speed in metres a second, seconds between passes, first pass
-  const RUN=[[0,2.3,2.55,1,10.5,23,1],[1,-2.5,3.5,-1,11.5,27,8],[2,2.3,2.55,1,12,23,12.5],[3,-2.5,3.4,-1,13,27,20]],now=RUN.map(()=>({z:0,X:0}));
+  const RUN=[[0,2.5,3.5,1,7,44,1],[1,-2.6,3.8,-1,7,48,-10],[2,2.5,3.5,1,7.6,44,23],[3,-2.6,3.7,-1,7.6,48,14]],now=RUN.map(()=>({z:0,X:0}));
   let on=0,park=null,cw=0,was=0,hits=[];const small=innerWidth<700,rnd=Math.random;
   new IntersectionObserver((L,o)=>{if(L.some(e=>e.isIntersecting)){o.disconnect();const s=document.createElement('script');s.src='cars3d.js';s.onload=()=>{try{park=ParkCars(three);cw=0}catch{three.remove()}};document.head.append(s)}},{rootMargin:'900px'}).observe(topics);
   new IntersectionObserver(L=>{on=L[L.length-1].isIntersecting},{rootMargin:'60px'}).observe(topics);
@@ -72,7 +74,7 @@ if(!calm){const three=document.createElement('canvas'),wet=document.createElemen
   const run=t=>{requestAnimationFrame(run);if(!on||!topics.offsetParent||document.hidden)return;t/=1000;const dt=Math.max(0,Math.min(.05,t-was));was=t;
     const w2=Math.round(cam.offsetWidth),h2=Math.round(w2*700/2400);
     if(cw!==w2){cw=w2;const r=Math.min(1.5,devicePixelRatio||1);wet.width=w2*r;wet.height=h2*r;park?.size(w2,w2*1400/2400,r)}
-    if(park){RUN.forEach(([m,X,h,dir,v,every,first],i)=>{const k=t-first,s=((k%every)+every)%every*v,far=175,z=dir>0?s-5:far-s,vis=k>0&&z>-5&&z<far;now[i].z=vis?z:0;now[i].X=X;park.put(m,vis,X,h,z,dir,Math.sin(t*.9+i)*.018)});park.draw()}
+    if(park){RUN.forEach(([m,X,h,dir,v,every,first],i)=>{const k=t-first,s=((k%every)+every)%every*v,far=150,z=dir>0?s-5:far-s,vis=z>-5&&z<far;now[i].z=vis?z:0;now[i].X=X;const[lk,lg,lx]=lie(z),gz=1+pose.w*lg,u=w2/2400;park.put(m,vis,X,h,z/gz,dir,Math.sin(t*.9+i)*.018,-cx*lx/u,pose.y*lk/u,Math.max(1,z/14)**.42,clamp((far-z)/35))});park.draw()}
     const S=wet.width/2400;Q.setTransform(1,0,0,1,0,0);Q.clearRect(0,0,wet.width,wet.height);Q.setTransform(S,0,0,S,0,-2100*S);Q.lineCap='butt';
     // drops landing: short flat dashes, the same mark the windows are painted with
     for(let i=small?1:2;i--;){const z=4.4+19*rnd()**1.6,X=(rnd()*2-1)*Math.min(8.6,1.15*z);hits.push({x:1200+1000*X/z,y:2100+3000/z,s:7/z,t:0,c:X<-3?'#e0b483':X>3?'#dc8cc8':'#a796d8'})}
