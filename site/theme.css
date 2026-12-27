@@ -75,7 +75,7 @@ html [data-page]:not([data-page=home]) .tp-e{background:#110d1fa6}
 .wins rect{opacity:0;animation:win 58s calc(17.8s + var(--k)) linear infinite}@keyframes win{0%{opacity:0}.6%{opacity:1}20%{opacity:.9}26%,100%{opacity:0}}
 /* the Signal Runner: along the highway, then roof to roof */
 .runner{offset-rotate:0deg;offset-distance:0%;opacity:0;animation:runner 38s 10s linear infinite}@keyframes runner{0%{offset-distance:0%;opacity:0}1%{opacity:1}21%{opacity:1}22%,100%{offset-distance:100%;opacity:0}}
-.trail{fill:none;stroke:#3dff9a;stroke-width:3;stroke-linecap:round;stroke-dasharray:0 1000 170 3000;stroke-dashoffset:170;opacity:0;animation:trail 38s 10s linear infinite}.trail.glow{stroke-width:14;stroke-opacity:.22}
+.trail{fill:none;stroke:#3dff9a;stroke-width:1.8;stroke-linecap:round;stroke-dasharray:0 1000 170 3000;stroke-dashoffset:170;opacity:0;animation:trail 38s 10s linear infinite}.trail.glow{stroke-width:7;stroke-opacity:.22}
 @keyframes trail{0%{stroke-dasharray:170 3000;stroke-dashoffset:170;opacity:1}22%{stroke-dasharray:170 3000;stroke-dashoffset:-830;opacity:1}25.5%,100%{stroke-dasharray:170 3000;stroke-dashoffset:-1000;opacity:0}}
 .rim{stroke:#b79bff;stroke-width:9.500}.lim{stroke:#05030c;stroke-width:6.500}.runner path{fill-opacity:1}.ra>path,.rb>path{fill:none;stroke-linecap:round;stroke-linejoin:round}.ra{animation:pose .3s steps(1) infinite}.rb{animation:pose .3s -.15s steps(1) infinite}@keyframes pose{0%{opacity:1}50%,100%{opacity:0}}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#07060dd1,#07060d73 45%,#07060d00 75%),linear-gradient(#07060d00 60%,#07060df2)}
