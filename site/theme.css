@@ -66,9 +66,20 @@ html [data-page]:not([data-page=home]) .tp-e{background:#110d1fa6}
 /* the city */
 .hero{position:relative;overflow:hidden;min-height:clamp(600px,86vh,840px);display:flex;flex-direction:column;justify-content:space-between;background:#07060d}
 .city{position:absolute;inset:0}.city>i{position:absolute;inset:-4% -3% 0;background-position:50% 100%;background-size:cover;background-repeat:no-repeat;will-change:transform}
+/* every moving detail is placed on a box that matches how the city pictures are cropped */
+.city>i{container-type:size}.city>i>s{position:absolute;left:50%;bottom:0;width:max(100cqw,200cqh);aspect-ratio:2;margin-left:calc(max(100cqw,200cqh)/-2);text-decoration:none}
+/* the clouds roll by, slowly */
+.city .roll{width:calc(max(100cqw,200cqh)*2);aspect-ratio:4;background:url(city-sky.jpg) 0 0/50% 100%;animation:roll 260s linear infinite;will-change:transform}@keyframes roll{to{transform:translate3d(-50%,0,0)}}
+/* mist drifting between the towers */
+.city .m s{bottom:var(--b);width:calc(max(100cqw,200cqh)*2.4);aspect-ratio:auto;height:calc(max(100cqw,200cqh)*var(--k));background:var(--im) 0 0/50% 100%;opacity:var(--o);animation:mist var(--d) linear infinite,breathe var(--e) ease-in-out infinite alternate;will-change:transform,opacity}.m1{--im:url(mist-1.webp);--b:25cqh;--k:.23;--o:.95;--d:75s;--e:11s}.m2{--im:url(mist-2.webp);--b:12cqh;--k:.22;--o:.9;--d:55s;--e:14s}.m3{--im:url(mist-2.webp);--b:4cqh;--k:.19;--o:.6;--d:38s;--e:9s}.city .m2 s{animation-direction:reverse,alternate}
+@keyframes mist{to{transform:translate3d(-50%,0,0)}}@keyframes breathe{to{opacity:calc(var(--o)*.6)}}
+/* rooftop lights: a dull red glow that swells and fades */
+.life b{position:absolute;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(#e0364c8c,#c9243c3d 32%,transparent 70%);opacity:.6;animation:ember var(--d) ease-in-out var(--w) infinite alternate}@keyframes ember{from{opacity:.2}to{opacity:.85}}
+/* windows switching on and off */
+.life u{position:absolute;background:var(--h);opacity:0;animation:window var(--d) linear var(--w) infinite}@keyframes window{0%,38%{opacity:0}40%,71%{opacity:.95}73%,74%{opacity:.35}75%,92%{opacity:.95}94%,100%{opacity:0}}
 .city .c0{background-image:url(city-sky.jpg)}.city .c1{background-image:url(city-far.webp)}.city .c2{background-image:url(city-mid.webp)}.city .c3{background-image:url(city-near.webp)}.city .c4{background-image:url(city-front.webp)}
 /* flying cars, each with a light trail */
-.city>b{position:absolute;left:0;width:var(--t);height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--h));animation:fly var(--d,11s) linear var(--w,0s) infinite;will-change:transform}.city>b.r{background:linear-gradient(270deg,transparent,var(--h));animation-direction:reverse}
+.city>b{position:absolute;left:0;width:var(--t);height:1.5px;border-radius:2px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--h) 70%,transparent));animation:fly var(--d,11s) linear var(--w,0s) infinite;will-change:transform}.city>b.r{background:linear-gradient(270deg,transparent,color-mix(in srgb,var(--h) 70%,transparent));animation-direction:reverse}
 .cs{position:absolute;left:calc(100% - var(--s)*.34);top:50%;width:calc(var(--s)*1.72);aspect-ratio:16/9;margin-top:calc(var(--s)*-.5);background:url(cars.webp) calc(var(--i)*25%) 0/500% 100% no-repeat;animation:bobcar 2.4s ease-in-out infinite alternate}.city>b.r .cs{left:auto;right:calc(100% - var(--s)*.34)}
 @keyframes bobcar{from{transform:translateY(-1.5px) rotate(-1.5deg)}to{transform:translateY(1.5px) rotate(1.5deg)}}
 @keyframes fly{from{transform:translateX(-240px)}to{transform:translateX(calc(100vw + 110px))}}
