@@ -17,7 +17,7 @@ const vids=q('#videos'),und=q('.below'),scam=q('.scam'),deep=[['.u0',.05,.03,2],
 new IntersectionObserver((L,o)=>{if(L.some(e=>e.isIntersecting)){und.classList.add('on');o.disconnect()}},{rootMargin:'1500px'}).observe(vids);
 // down the manhole: the cut ground scrolls with the page, the close pipes rush past it, and the hideout settles into place underneath
 function sink(){if(!vids.offsetParent)return;const r=vids.getBoundingClientRect(),H=innerHeight;if(r.top>H*1.1||r.bottom<0)return;crust.style.transform=`translate3d(${(-cx*13).toFixed(1)}px,0,0)`;pipes.style.transform=`translate3d(${(-cx*30).toFixed(1)}px,${(r.top*.3).toFixed(1)}px,0) scale(1.06)`;
-  const a=clamp((H-r.top)/(H*2)),up=1-a*a*(3-2*a),w=clamp((-r.top-H*.7)/Math.max(H*.6,r.height-H*1.7)),pan=innerWidth<900?Math.max(0,(scam.offsetWidth*.96-innerWidth)/2)*(1-2*(e=>e*e*(3-2*e))(clamp((w-.12)/.8)))*.86:0;
+  const a=clamp((H-r.top)/(H*2)),up=1-a*a*(3-2*a),w=clamp((-r.top-H*.7)/Math.max(H*.6,r.height-H*1.7)),pan=innerWidth<900?Math.max(0,(scam.offsetWidth*.96-innerWidth)/2)*(1-2*(e=>e*e*(3-2*e))(clamp((w-.12)/.8)))*.97:0;
   for(const[e,k,g,x]of deep)e.style.transform=`translate3d(${(pan-cx*x).toFixed(1)}px,${(up*H*k*1.3).toFixed(1)}px,0) scale(${(1+w*g).toFixed(4)})`}
 let mx=0,cx=0,words=[],last='';
 function split(){const p=q('#abouttext'),t=p.textContent;if(calm||t===last&&words.length)return;last=t;
@@ -125,4 +125,24 @@ if(!calm){const three=document.createElement('canvas'),wet=document.createElemen
       p.rings=p.rings.filter(r=>{r.t+=dt/(r.big?1.7:1.15);if(r.t<0)return true;if(r.t>=1)return false;const R=p.rx*r.m*(1-(1-r.t)**2);Q.strokeStyle=p.c;for(const[a,b,o,w]of[[.12,.88,.5,.085],[1.2,1.8,.28,.05]]){Q.globalAlpha=o*(1-r.t)*(r.big?1:.85);Q.lineWidth=p.ry*w*(1.25-r.t*.6);Q.beginPath();Q.ellipse(r.x,r.y,R,R*flat,0,a*Math.PI,b*Math.PI);Q.stroke()}return true});Q.restore()}
     walk(t,S)};
   requestAnimationFrame(run)}
+
+// down below, 24 drawings a second: water from the two broken pipes, the city on the cameras, and two games playing themselves
+{const S={"tv": {"at": [4.5, 53.125, 12.542, 10.688], "s": [0, 0, 240, 136], "q": [[[3.0, 12.9], [237.8, 3.2], [237.8, 110.3], [3.0, 134.0]]]}, "arc": {"at": [33.0, 49.875, 3.667, 4.312], "s": [244, 0, 70, 55], "q": [[[4.2, 3.0], [67.5, 2.4], [66.8, 50.7], [2.8, 52.2]]]}, "cam": {"at": [72.125, 43.75, 24.25, 14.0], "s": [318, 0, 465, 179], "q": [[[3.2, 10.3], [119.7, 9.7], [119.7, 76.8], [3.2, 76.3]], [[132.4, 9.5], [273.0, 7.2], [273.0, 78.6], [132.4, 76.9]], [[287.7, 6.9], [463.0, 2.5], [463.0, 82.2], [287.7, 78.8]], [[3.2, 88.1], [119.7, 88.7], [119.7, 155.8], [3.2, 154.1]], [[132.4, 88.9], [273.0, 91.4], [273.0, 162.9], [132.4, 156.4]], [[287.7, 91.7], [463.0, 96.4], [463.0, 176.1], [287.7, 163.6]]]}},pour=[...document.querySelectorAll('.pour')].map(c=>[c,c.getContext('2d')]),wi=new Image(),ci=new Image(),mi=new Image(),sc=Object.fromEntries(Object.keys(S).map(k=>{const c=q('#sc-'+k);return[k,[c,c.getContext('2d')]]}));
+let at=-1,ok=0,go=0;const off=document.createElement('canvas'),og=off.getContext('2d');
+const near=e=>{const b=e.getBoundingClientRect();return b.width&&b.bottom>-40&&b.top<innerHeight+40};
+const water=f=>{if(!wi.naturalWidth)return;const k=f%24;pour.forEach(([c,g],i)=>{if(!near(c))return;const n=i?(k+11)%24:k;g.clearRect(0,0,369,739);g.drawImage(wi,n%8*369,(n/8|0)*739,369,739,0,0,369,739)})};
+// put a flat picture onto a screen that is turned away from us
+const onto=(g,p,w,h,draw)=>{g.save();g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.clip();const[a,b,c,d]=p,ml=[(a[0]+d[0])/2,(a[1]+d[1])/2],mr=[(b[0]+c[0])/2,(b[1]+c[1])/2],mt=[(a[0]+b[0])/2,(a[1]+b[1])/2],mb=[(d[0]+c[0])/2,(d[1]+c[1])/2],ux=(mr[0]-ml[0])/w,uy=(mr[1]-ml[1])/w,vx=(mb[0]-mt[0])/h,vy=(mb[1]-mt[1])/h,m=[(ml[0]+mr[0])/2,(ml[1]+mr[1])/2],e=1.05;g.transform(ux,uy,vx*e,vy*e,m[0]-ux*w/2-vx*e*h/2,m[1]-uy*w/2-vy*e*h/2);draw(g);g.restore()};
+const flat=(w,h,f,d)=>{off.width=w;off.height=h;d(og,w,h,f)};
+const lines=(g,w,h,f)=>{g.fillStyle='#0a061833';for(let y=0;y<h;y+=3)g.fillRect(0,y,w,1);g.fillStyle='#ffffff12';g.fillRect(0,(f*1.7)%(h*1.6)-h*.3,w,h*.16)};
+const lane=[[[0,.62,1,.5],[1,.34,0,.4]],[[0,.55,1,.36]],[[.5,.4,.02,1],[.98,1,.55,.42]],[[1,.5,0,.62]],[[.46,.02,.3,1],[.7,1,.58,.02]],[[0,.86,1,.7]]];
+const feed=(g,w,h,f,n)=>{const hold=24*(9+n*1.7),u=f+n*97,v=(n+Math.floor(u/hold))%6,p=u%hold;if(p<5){for(let y=0;y<h;y+=3)for(let x=0;x<w;x+=4){const k=Math.random();g.fillStyle=`rgb(${70+k*150|0},${60+k*130|0},${100+k*150|0})`;g.fillRect(x,y,4,3)}return}
+ const px=30+28*Math.sin(u/24*.32+n),py=18+10*Math.sin(u/24*.21+n*2);g.drawImage(ci,v%3*400+px,(v/3|0)*250+py,340,212,0,0,w,h);
+ lane[v].forEach(([a,b,c,d],i)=>{const t=((u/24)*(.16+.05*i)+i*.43)%1,x=(a+(c-a)*t)*w,y=(b+(d-b)*t)*h,l=w*.045,dx=(c-a),dy=(d-b)*h/w,m=Math.hypot(dx,dy),G=g.createLinearGradient(x,y,x-dx/m*l*2.4,y-dy/m*l*2.4);G.addColorStop(0,i?'#ff6a7a':'#e8ffff');G.addColorStop(1,'#0000');g.strokeStyle=G;g.lineWidth=2;g.beginPath();g.moveTo(x,y);g.lineTo(x-dx/m*l*2.4,y-dy/m*l*2.4);g.stroke()});
+ g.strokeStyle='#dcd0ff38';g.lineWidth=.8;for(let i=0;i<9;i++){const x=(i*47+u*7)%(w+20)-10,y=(i*61+u*23)%(h+30)-20;g.beginPath();g.moveTo(x,y);g.lineTo(x-2,y+11);g.stroke()}
+ g.fillStyle='#efe6ff';g.font='600 9px Oxanium,sans-serif';g.textAlign='left';g.fillText('CAM '+(v+1),5,h-5);if(u%24<14){g.fillStyle='#ff3a4a';g.beginPath();g.arc(w-8,8,2.6,0,7);g.fill()}};
+const show=(k,w,h,f,draw)=>{const[c,g]=sc[k],s=S[k].s;if(!near(c))return;g.clearRect(0,0,c.width,c.height);S[k].q.forEach((p,n)=>{flat(w,h,f,(o,W,H,F)=>{draw(o,W,H,F,n);lines(o,W,H,F)});onto(g,p,w,h,G=>G.drawImage(off,0,0))});g.globalCompositeOperation='destination-in';g.drawImage(mi,s[0],s[1],s[2],s[3],0,0,s[2],s[3]);g.globalCompositeOperation='source-over'};
+const step=t=>{requestAnimationFrame(step);const f=Math.floor(t*24/1000);if(document.hidden||f===at)return;at=f;if(!near(und))return;water(f);if(ok<2)return;
+ if(go^=1)show('cam',150,94,f,feed);else{show('tv',240,156,f,road);show('arc',72,58,f,hop)}};
+new IntersectionObserver((L,o)=>{if(!L.some(e=>e.isIntersecting))return;o.disconnect();wi.onload=()=>water(6);ci.onload=mi.onload=()=>ok++;wi.src='sewer-water.webp';if(calm)return;ci.src='cams.webp';mi.src='screens.png';requestAnimationFrame(step)},{rootMargin:'1500px'}).observe(vids)}
 }
