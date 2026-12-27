@@ -59,5 +59,6 @@ html dialog{border:1px solid var(--v);box-shadow:0 0 70px #7a35e880}html dialog[
 @media(max-width:760px){.strip{grid-template-columns:repeat(3,minmax(0,1fr))}.strip a:nth-child(4){border-left:0}.strip a:nth-child(n+4){border-top:1px solid var(--line)}.strip svg{width:60px}.strip a{padding:10px 12px;font-size:15px}.hero{min-height:620px}}
 /* sections rise as you reach them */
 .rv>*{opacity:0}.in>*{animation:rise .8s var(--ease) both}.in>:nth-child(2){animation-delay:.09s}.in>:nth-child(3){animation-delay:.18s}.in>:nth-child(4){animation-delay:.27s}.in>:nth-child(n+5){animation-delay:.34s}@keyframes rise{from{opacity:0;transform:translateY(34px)}}
-::view-transition-old(root){animation:.2s ease both fadeout}::view-transition-new(root){animation:.45s var(--ease) both pagein}@keyframes fadeout{to{opacity:0}}@keyframes pagein{from{opacity:0;transform:translateY(14px)}}
+/* the old page stays put underneath while the new one fades in over it, so nothing white can show through */
+::view-transition{background:#07060d}::view-transition-old(root){animation:none;mix-blend-mode:normal}::view-transition-new(root){animation:.4s var(--ease) both pagein;mix-blend-mode:normal}@keyframes pagein{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){.rv>*{opacity:1}.city>b{display:none}html .hero h2{background-position:38% 0}html .tp-t h2{background-position:22% 0}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
