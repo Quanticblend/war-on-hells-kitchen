@@ -5,11 +5,11 @@
 <meta name="theme-color" content="#07060d"><meta name="color-scheme" content="dark"><style>html{background:#07060d;color-scheme:dark}</style>
 <link rel="stylesheet" href="theme.css">
 <style>
-@font-face{font-family:SiteTitle;src:url(title-font.woff2) format("woff2");font-display:swap}
-#name,#fname{color:#fff;-webkit-text-stroke:.03em #fff}
+@font-face{font-family:SiteTitle;src:url(title-font.woff2) format("woff2");font-weight:700;font-display:swap}
+#name,#fname{color:#fff;letter-spacing:.02em}
 .bar h1,footer div:first-child{position:relative;isolation:isolate}
 @media(max-width:640px){footer .w div:first-child{grid-column:1/-1}footer .w{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
-#name,#fname{font-family:SiteTitle,"Chakra Petch","Arial Narrow",sans-serif!important;font-weight:400!important;text-transform:none;line-height:1.3!important}
+#name,#fname{font-family:SiteTitle,"Chakra Petch","Arial Narrow",sans-serif!important;font-weight:700!important;text-transform:uppercase;line-height:1.3!important}
 :root,:root[data-theme]{color-scheme:dark!important;--bg:#07060d;--ink:#ece8ff;--soft:#a9a1c6;--panel:#110d1f;--line:#2f2650;--red:#7a35e8;--blue:#3dff9a;--yel:#3dff9a}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:130px}
 body{margin:0;background:#141114;color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -46,7 +46,7 @@ button,.btn{font:700 16px/1.2 Barlow,system-ui,sans-serif;min-height:44px;paddin
 
 <style>
 .top{position:sticky;top:0;z-index:9;background:#0a0814;color:#fff}.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding-block:8px}
-.bar h1{font-size:clamp(31px,4.4vw,50px);flex:1 1 auto}.bar h1 a{text-decoration:none}
+.bar h1{font-size:clamp(22px,3vw,36px);flex:1 1 auto}.bar h1 a{text-decoration:none}
 #menu summary{list-style:none;cursor:pointer;width:44px;height:44px;display:grid;place-items:center}#menu summary::-webkit-details-marker{display:none}#menu svg{width:26px;stroke:#fff;stroke-width:3}
 #menu nav{position:absolute;left:0;top:100%;background:#0a0814;padding:10px 22px 20px;display:grid;min-width:250px}#menu nav a{color:#fff;text-decoration:none;font:700 22px "Chakra Petch",sans-serif;padding:9px 0;border-bottom:1px solid var(--line)}
 input:not([type=radio],[type=checkbox]),textarea{font:16px Barlow,system-ui,sans-serif;min-height:44px;padding:9px 12px;border:2px solid #5b4a94;border-radius:8px;background:var(--panel);color:var(--ink);width:100%}
@@ -115,7 +115,7 @@ input:not([type=radio],[type=checkbox]),textarea{font:16px Barlow,system-ui,sans
 .heat{display:inline-flex;align-items:center}.heat svg{width:16px;height:16px;fill:#40366a}.heat svg.on{fill:var(--red)}.heat span{margin-left:4px}
 .none{padding:30px 4px;font-size:18px}.side2{border-top:3px solid var(--red);padding-top:12px}.side2 h2{font-size:22px}.side2 .i{padding:11px 0}.side2 .i .art{width:100px;aspect-ratio:3/2}.side2 h3{font-size:18px}
 @media(max-width:640px){.cols{grid-template-columns:minmax(0,1fr)}#grid .cut{-webkit-line-clamp:2}}
-footer{background:#0a0814;color:#fff;padding-block:30px}footer .w{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:20px 30px}footer b{font:700 34px/1.1 "Chakra Petch",sans-serif;text-transform:uppercase}footer a{display:block;padding:7px 0;text-decoration:none}footer a:hover{text-decoration:underline}footer small{grid-column:1/-1;font-size:14px;color:#d0d0d0;border-top:1px solid var(--line);padding-top:14px}
+footer{background:#0a0814;color:#fff;padding-block:30px}footer .w{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:20px 30px}footer b{font:700 25px/1.1 "Chakra Petch",sans-serif;text-transform:uppercase}footer a{display:block;padding:7px 0;text-decoration:none}footer a:hover{text-decoration:underline}footer small{grid-column:1/-1;font-size:14px;color:#d0d0d0;border-top:1px solid var(--line);padding-top:14px}
 </style>
 <section class="w sheet" id="feed" style="padding-top:0"><div class="hd" id="latest" style="margin-top:0;padding-top:14px"><h2 id="head">Latest</h2></div><nav class="pills" id="tabs" aria-label="Topics"></nav><div class="cols"><div><div id="grid"></div><button id="seemore" style="margin-top:18px">See more</button></div><aside class="side2" id="trend"><h2>Games &amp; Collectibles</h2><div id="tlist"></div></aside></div></section></main>
 <footer><div class="w"><div><b id="fname">Park Row Panel</b></div><div><a href="#all">Home</a><a href="#comics">Comics</a><a href="#manga">Manga</a><a href="#movies">Movies</a><a href="#shows">Shows</a></div><div><a href="#cards">Trading cards</a><a href="#games">Video games</a></div><div><a href="#videos">Videos</a><a href="#hottest">Hottest takes</a><a href="#about">About</a></div><small>An independent fan site. Not affiliated with any comic, film, TV or card publisher.</small></div></footer>
