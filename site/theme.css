@@ -173,7 +173,7 @@ html :is([data-page=comics],[data-page=games]) .more2 .art{background:radial-gra
 /* the Video games tab: a game store in about 2005 */
 .gs i:nth-child(1){background-image:url(gshop-far.jpg)!important}.gs i:nth-child(2){background-image:url(gshop-near.webp)!important}.gs i:nth-child(3){background-image:url(gshop-front.webp)!important}
 .gs i:nth-child(1)::before{background:radial-gradient(closest-side,#2ee6c040,#b46bff1f 60%,#b46bff00)!important}
-.gs i:nth-child(2)::before{background:radial-gradient(9% 11% at 30.4% 44%,#6fb0ff33,#6fb0ff00),radial-gradient(9% 11% at 41.7% 44%,#ff8ac433,#ff8ac400),radial-gradient(8% 9% at 22% 16%,#9a8cff33,#9a8cff00)!important;animation-duration:1.7s!important}.gs #tv-a,.gs #tv-b,.gs #tv-c{border-radius:5%/6%;opacity:.95}
+.gs i:nth-child(2)::before{background:radial-gradient(10% 12% at 29.9% 28.3%,#ff8ac433,#ff8ac400),radial-gradient(8% 9% at 69% 16%,#9a8cff33,#9a8cff00)!important;animation-duration:1.7s!important}.gs #tv-b{opacity:.96;border-radius:1%}.gs #tv-c{border-radius:5%/6%;opacity:.95}
 /* under Park Row: the road is cut open, you drop past the pipes, and come out in the hideout */
 #videos{--sw:max(104vw,150lvh);--cw:max(104vw,156lvh);margin-top:0;background:#080512;clip-path:none!important;padding:calc(var(--sw)*.47 + 12vh) 0 74vh}#videos>.w{position:relative;z-index:2}
 .below{position:absolute;inset:0;pointer-events:none}.sview{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;contain:paint}.scam{position:absolute;left:50%;bottom:0;width:var(--cw);aspect-ratio:1.5;margin-left:calc(var(--cw)/-2)}.scam>i{position:absolute;inset:0;transform-origin:50% 47.5%;background-size:100% 100%;will-change:transform}
