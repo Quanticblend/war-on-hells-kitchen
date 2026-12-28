@@ -20,8 +20,8 @@ body:
     id: heat
     attributes:
       label: How hot is it?
-      options: [Mild, Spicy, Nuclear]
-      default: 1
+      options: [Mild, Warm, Spicy, Blazing, Nuclear]
+      default: 2
     validations: { required: true }
   - type: input
     id: link

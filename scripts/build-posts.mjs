@@ -5,7 +5,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
 const TOPICS = { Comics: 'comics', Movies: 'movies', Shows: 'shows', 'Trading cards': 'cards', Manga: 'manga', 'Video games': 'games' };
-const HEAT = { Mild: 1, Spicy: 2, Nuclear: 3 };
+const HEAT = { mild: 1, warm: 2, spicy: 3, blazing: 4, nuclear: 5, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5 };
 const FIELDS = ['Topic', 'Your take', 'How hot is it?', 'YouTube or other link', 'Picture or short video'];
 
 export function isPublished(issue, owner) {
@@ -37,7 +37,7 @@ export function parseBody(body) {
 export function toPost(issue, owner) {
   const f = parseBody(issue.body || '');
   if (!TOPICS[f.Topic]) return null;
-  const p = { id: String(issue.number), cat: TOPICS[f.Topic], heat: HEAT[f['How hot is it?']] || 2, title: issue.title.trim(), body: f['Your take'] || '', created: Date.parse(issue.createdAt), link: '' };
+  const p = { id: String(issue.number), cat: TOPICS[f.Topic], heat: HEAT[(f['How hot is it?'] || '').toLowerCase()] || 3, title: issue.title.trim(), body: f['Your take'] || '', created: Date.parse(issue.createdAt), link: '' };
   const login = issue.author?.login;
   if (login && login.toLowerCase() !== owner.toLowerCase()) p.by = login;
   const link = (f['YouTube or other link'] || '').split(/\s/)[0];

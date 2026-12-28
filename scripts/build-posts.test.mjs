@@ -12,10 +12,11 @@ test('someone else cannot approve', () => assert.equal(isPublished(issue({ i: { 
 test('an edit after approval takes it down', () => assert.equal(isPublished(issue({ i: { labels: L, lastEditedAt: '2026-12-26T02:00:00Z', editor: { login: 'fan' }, timelineItems: { nodes: [ok('me', '2026-12-26T01:00:00Z')] } } }), 'me'), false));
 test('a new title after approval takes it down', () => assert.equal(isPublished(issue({ i: { labels: L, timelineItems: { nodes: [ok('me', '2026-12-26T01:00:00Z'), { __typename: 'RenamedTitleEvent', createdAt: '2026-12-26T03:00:00Z', actor: { login: 'fan' } }] } } }), 'me'), false));
 test('closing removes it', () => assert.equal(isPublished(issue({ i: { state: 'CLOSED', author: { login: 'me' } } }), 'me'), false));
-test('reads the form', () => { const p = toPost(issue(), 'me'); assert.deepEqual([p.cat, p.heat, p.body, p.by, p.link], ['cards', 3, 'Line one\n\nLine two', 'fan', '']); });
+test('reads the form', () => { const p = toPost(issue(), 'me'); assert.deepEqual([p.cat, p.heat, p.body, p.by, p.link], ['cards', 5, 'Line one\n\nLine two', 'fan', '']); });
 test('a heading inside the take stays in the take', () => assert.equal(parseBody(body({ take: 'a\n### Topic\nb' }))['Your take'], 'a\n### Topic\nb'));
 test('new topics', () => assert.deepEqual(['Manga', 'Video games'].map((topic) => toPost(issue({ topic }), 'me').cat), ['manga', 'games']));
 test('youtube', () => assert.equal(toPost(issue({ link: 'https://youtu.be/abcdefghijk?t=3' }), 'me').yt, 'abcdefghijk'));
 test('picture', () => assert.equal(toPost(issue({ media: '![x](https://github.com/user-attachments/assets/ab-12)' }), 'me').kind, 'image'));
 test('video', () => assert.equal(toPost(issue({ media: 'https://github.com/user-attachments/assets/ab-12' }), 'me').kind, 'video'));
 test('unsafe links are dropped', () => assert.equal(toPost(issue({ link: 'javascript:alert(1)' }), 'me').link, ''));
+test('five levels of heat, by name or number, spicy if left out', () => assert.deepEqual(['Mild', 'Warm', 'Spicy', 'Blazing', 'Nuclear', '4', 'nuclear', '_No response_'].map((h) => toPost(issue({ i: { body: body().replace('Nuclear', h) } }), 'me').heat), [1, 2, 3, 4, 5, 4, 5, 3]));

@@ -225,3 +225,15 @@ html #videos .vgrid iframe,html #videos .vgrid video{border:12px solid #1c1236;b
 
 @media(max-width:640px){html .top{position:relative;z-index:9}html .hero{min-height:760px}}
 html .quick .dd[aria-expanded=true]{text-shadow:none}
+
+/* phones and tablets: one flat painting per scene. A stack of full-size moving layers is what makes Safari give up on a page */
+@media(hover:none) and (pointer:coarse){
+:is(.city,.fore,.cam,.cloud,.below,.shop,.tp-g),:is(.city,.fore,.cam,.cloud,.below,.shop,.tp-g) *{will-change:auto!important}
+.city>:not(.c0),.city .c0>*,.fore,.cam>:not(.g0),.cloud i:nth-child(odd),.below :is(.riv,.u4,.stm,.drip,.lampl),html [data-page] #tp::before{display:none!important}
+html .city .c0{background-image:url(m-city.jpg)}.street.on .g0{background-image:url(m-street.jpg)}.cloud .w svg,html body::after,.tp-g i{animation:none!important}
+.below.on .u0{background-image:url(m-sewer.jpg)}.below.on :is(.u1,.u2,.u3){background-image:none}
+.shop.ms i:nth-child(1){background-image:url(m-shop.jpg)!important}.shop.gs i:nth-child(1){background-image:url(m-gshop.jpg)!important}.shop.tcg i:nth-child(1){background-image:url(m-cshop.jpg)!important}.shop.cine i:nth-child(1){background-image:url(m-mshop.jpg)!important}.shop.vid i:nth-child(1){background-image:url(m-vshop.jpg)!important}
+html .shop i:nth-child(n+2){background-image:none!important}.shop i:nth-child(2)::before{animation:none!important}
+html .shop,html .shop.deep,html .shop>div{-webkit-mask-image:none!important;mask-image:none!important}html .shop::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:130px;background:linear-gradient(#0a0615,#0a061500)}
+.strip{backdrop-filter:none}
+}
