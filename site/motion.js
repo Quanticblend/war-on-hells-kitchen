@@ -167,6 +167,8 @@ const out=[q('.u2 .riv'),q('.u1 .riv')].map(c=>[c,c.getContext('2d')]);let slow=
 slow=performance.now()-t0>22?slow+1:Math.max(0,slow-1);if(slow>10&&cv.width>500){slow=0;cv.width/=2;cv.height/=2;g.viewport(0,0,cv.width,cv.height)}}};
 new IntersectionObserver((L,o)=>{if(!L.some(e=>e.isIntersecting))return;o.disconnect();wi.onload=()=>water(6);ci.onload=mi.onload=()=>ok++;wi.src='sewer-water.webp';if(calm)return;ci.src='cams.webp';mi.src='screens.png';flood();requestAnimationFrame(step)},{rootMargin:'1500px'}).observe(vids)}
 
+// on the Comics tab the older takes sit above the shop, so the shop always closes the page
+{const f=q('#feed'),low=q('.tp-low'),tp=q('#tp'),put=()=>{const c=q('main').dataset.page==='comics';if(c&&f.parentElement!==low)low.append(f);else if(!c&&f.parentElement===low)tp.after(f)};addEventListener('drawn',put);put()}
 // the comic shop: the rack turns on its own, 24 drawings a second, and the room leans a little as you look around
 {const c=q('#spin'),g=c.getContext('2d'),I=new Image(),L=[...document.querySelectorAll('.shop i')],sh=q('.shop');let on=0,at=-1,mx=0,x=0;const W=c.width,H=c.height,see=()=>{const b=sh.getBoundingClientRect();return b.width&&b.top<innerHeight&&b.bottom>0};
 const draw=n=>{g.clearRect(0,0,W,H);g.drawImage(I,n%12*W,(n/12|0)*H,W,H,0,0,W,H)};addEventListener('pointermove',e=>mx=e.pointerType==='touch'?0:e.clientX/innerWidth-.5,{passive:true});
