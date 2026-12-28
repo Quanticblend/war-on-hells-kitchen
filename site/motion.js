@@ -171,9 +171,9 @@ new IntersectionObserver((L,o)=>{if(!L.some(e=>e.isIntersecting))return;o.discon
 {const f=q('#feed'),low=q('.tp-low'),tp=q('#tp'),put=()=>{const c=q('main').dataset.page==='comics';if(c&&f.parentElement!==low)low.append(f);else if(!c&&f.parentElement===low)tp.after(f)};const sh=q('.shop'),hot=q('#tp-hotw'),fit=()=>{const on=q('main').dataset.page==='comics'&&!hot.hidden;sh.classList.toggle('deep',on);sh.style.top=on?Math.round(hot.getBoundingClientRect().top-low.getBoundingClientRect().top-34)+'px':''};addEventListener('drawn',()=>{put();fit()});new ResizeObserver(fit).observe(low);put();fit()}
 // the comic shop: the rack turns on its own, 24 drawings a second, and the room leans a little as you look around
 {const sign=q('#tube'),glow=q('.shop i');neon(sign.getContext('2d'),176.8);
-// the man with the vacuum cleaner, painted: 48 drawings of a step, 48 of one long push. He walks the aisle, reaches, then backs up pulling it with him; he moves exactly as far as his feet do
-const vc=q('#vac'),vg=vc.getContext('2d'),VI=new Image();let vok=0,vat='';VI.onload=()=>{vok=1;if(calm)sweepUp(100)};
-const way=n=>Math.round(n<24?n*n/48:n>192?192-(216-n)*(216-n)/48:n-12),sweepUp=f=>{if(!vok)return;const k=f%528,n=k<216?way(k):k<264?192:k<480?192-way(k-264):0,push=k>=216&&k<264?k-216:k>=480?k-480:-1,d=push<0?n%48:48+push,key=d+'/'+n;if(key===vat)return;vat=key;vg.clearRect(0,0,424,390);vg.drawImage(VI,d%10*424,(d/10|0)*390,424,390,0,0,424,390);vc.style.transform=`translate3d(${(n/48*.7/2.65*100).toFixed(2)}%,0,0)`};
+// the man with the vacuum cleaner, painted: 80 drawings, one long push and a shorter one. His feet stay where they are
+const vg=q('#vac').getContext('2d'),VI=new Image();let vok=0;VI.onload=()=>{vok=1;if(calm)sweepUp(12)};
+const sweepUp=f=>{if(!vok)return;const d=f%80;vg.clearRect(0,0,513,390);vg.drawImage(VI,d%8*513,(d/8|0)*390,513,390,0,0,513,390)};
 // it hums, and now and then it catches
 
 const catchy=[.35,.9,.15,.15,.75,1,.4,.95,.2,.6,1,.55,1];let was=-1;const hum=f=>{const k=f%384,v=k>=300&&k<300+catchy.length?catchy[k-300]:k===330||k===332?.6:1-.035*(k%3);if(v!==was){was=v;sign.style.opacity=v;glow.style.setProperty('--lit',v)}};const c=q('#spin'),g=c.getContext('2d'),I=new Image(),L=[...document.querySelectorAll('.shop i')],sh=q('.shop');let on=0,at=-1,mx=0,x=0;const W=c.width,H=c.height,see=()=>{const b=sh.getBoundingClientRect();return b.width&&b.top<innerHeight&&b.bottom>0};
