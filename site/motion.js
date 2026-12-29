@@ -62,7 +62,7 @@ addEventListener('drawn',()=>requestAnimationFrame(watch));requestAnimationFrame
 
 
 // the neon title at 24 frames a second, in hard cuts: lit for 15 seconds, sputters, goes dark, sputters, and strikes again
-if(!calm){const n=q('#name'),lit=document.createElement('span'),R=Math.random;lit.className='lit';lit.ariaHidden='true';let txt='',at=-1,until=0,q_=[],v=0,steady=false;
+if(!calm&&!lite){const n=q('#name'),lit=document.createElement('span'),R=Math.random;lit.className='lit';lit.ariaHidden='true';let txt='',at=-1,until=0,q_=[],v=0,steady=false;
   const build=()=>{const t=[...n.childNodes].filter(c=>c.nodeType===3).map(c=>c.data).join('');if(t===txt&&lit.isConnected)return;txt=lit.textContent=t;n.append(lit);n.classList.add('neon')};
   // [brightness, frames it is held]. Dips get deeper and longer on the way out; flashes get longer on the way back
   const out=()=>[[.35,1],[1,3],[.15,1],[.9,2],[.5,1],[1,4+(R()*3|0)],[.05,2],[.8,1],[.2,1],[.7,2],[0,2],[.55,1],[.1,1],[.3,1]],

@@ -230,7 +230,7 @@ html .quick .dd[aria-expanded=true]{text-shadow:none}
 .below.on .u0{background-image:url(m-sewer.jpg)}html .below.on .crust{background-image:url(m-crust.webp)}html .below.on .pipes{background-image:url(m-pipes.webp)}html body::before{position:absolute;height:100%;background:linear-gradient(#120a26,#07060d 1400px)}html body::after{display:none}.below.on :is(.u1,.u2,.u3){background-image:none}
 /* no layer is wider than the screen */
 html .shop>div,html .shop.deep>div{left:0!important;right:0;width:100%!important;margin-left:0!important;aspect-ratio:auto!important;height:calc(var(--pw)*.625);overflow:hidden}html .shop i{left:50%;right:auto;width:var(--pw);margin-left:calc(var(--pw)/-2)}
-.still :is(.street,.below,.cloud,.shop){display:none!important}html.still #videos{padding:40px 0!important}html.still .tp-low{padding-bottom:40px!important}.still *{animation:none!important}
+.still :is(.street,.below,.cloud){display:none!important}html.still #videos{padding:40px 0!important}.still *{animation:none!important}
 :is(.top,.top::after,.strip,.drop){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html .shop,html .shop.deep,html .shop>div{-webkit-mask-image:none!important;mask-image:none!important}html .shop::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:130px;background:linear-gradient(#0a0615,#0a061500)}
 .strip{backdrop-filter:none}

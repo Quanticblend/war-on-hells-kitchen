@@ -6,7 +6,7 @@
 <script>/* if a phone ever gives up on this page, the next visit gets the still version instead of the same crash */
 if(matchMedia('(hover:none) and (pointer:coarse)').matches)try{const L=localStorage,D=document,K='prp-open',on=()=>L.setItem(K,1),off=()=>L.removeItem(K);if(L.getItem(K))L.setItem('prp-still',Date.now()+6048e5);if(+L.getItem('prp-still')>Date.now())D.documentElement.classList.add('still');D.hidden||on();D.addEventListener('visibilitychange',()=>D.hidden?off():on());addEventListener('pagehide',off);addEventListener('pageshow',on)}catch{}
 if(matchMedia('(hover:none) and (pointer:coarse)').matches)Document.prototype.startViewTransition=undefined</script>
-<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="theme.css?v=2c120578">
 <style>
 @font-face{font-family:SiteTitle;src:url(title-font.woff2) format("woff2");font-weight:700;font-display:swap}
 #name,#fname{color:#fff;letter-spacing:.02em}
@@ -131,7 +131,7 @@ label input,label textarea{margin-top:5px}textarea{min-height:150px;resize:verti
 .ck{display:flex;gap:10px;align-items:center;min-height:44px}.ck input{width:22px;height:22px;margin:0}</style>
 <dialog id="reader" data-lenis-prevent aria-label="Take"><div id="rmedia"></div><div class="read"><h2 id="rt"></h2><div class="meta" id="rm"></div><p class="big" id="rb"></p><a id="rl" target="_blank" rel="noopener">Open the link for this take</a><div class="row"><button id="rclose">Close</button></div></div></dialog>
 
-<script src="lenis.min.js"></script><script src="motion.js"></script>
+<script src="lenis.min.js"></script><script src="motion.js?v=0bdf18ac"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const GROUP={'comics-manga':['Comics & Manga','comics','manga'],entertainment:['Entertainment','movies','shows'],'games-collectibles':['Games & Collectibles','cards','games']};
