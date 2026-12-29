@@ -171,20 +171,16 @@ html :is([data-page=comics],[data-page=games],[data-page=cards],[data-page=movie
 @media(max-width:560px){:is([data-page=comics],[data-page=games],[data-page=cards],[data-page=movies],[data-page=shows]) .tp-low{--pw:max(1000px,150svh);padding-bottom:calc(var(--pw)*.53)}.shop>div{margin-left:calc(var(--pw)*-.495)}.shop.deep>div{margin-left:calc(50% - var(--pw)*.495)!important}html :is([data-page=comics],[data-page=games],[data-page=cards],[data-page=movies],[data-page=shows]) .shop.deep~#feed:not([hidden]){width:calc(100% - 20px);padding:14px 14px 8px!important}}
 @media(prefers-reduced-motion:reduce){.shop *::before{animation:none!important}}
 /* the Video games tab: a game store in about 2005 */
-.gs i:nth-child(1){background-image:url(gshop-far.jpg)!important}.gs i:nth-child(2){background-image:url(gshop-near.webp)!important}.gs i:nth-child(3){background-image:url(gshop-front.webp)!important}
 .gs i:nth-child(1)::before{background:radial-gradient(closest-side,#2ee6c040,#b46bff1f 60%,#b46bff00)!important}
 .gs i:nth-child(2)::before{background:radial-gradient(10% 12% at 41.7% 32%,#ff8ac433,#ff8ac400),radial-gradient(8% 9% at 69% 16%,#9a8cff33,#9a8cff00)!important;animation-duration:1.7s!important}.gs #tv-b{opacity:.96;border-radius:1%}.gs #tv-c{border-radius:5%/6%;opacity:.95}
 /* the Trading cards tab: a card shop in about 2015 */
-.tcg i:nth-child(1){background-image:url(cshop-far.jpg)!important}.tcg i:nth-child(2){background-image:url(cshop-near.webp)!important}.tcg i:nth-child(3){background-image:url(cshop-front.webp)!important}
 .tcg i:nth-child(1)::before{background:radial-gradient(closest-side,#c8ff5a38,#a04dff1f 60%,#a04dff00)!important}
 .tcg i:nth-child(2)::before{background:radial-gradient(4.5% 6% at 4.5% 18.7%,#ffb85a55,#ffb85a00),radial-gradient(4.5% 6% at 13.6% 18.7%,#ffb85a55,#ffb85a00),radial-gradient(4.5% 6% at 22.7% 18.7%,#ffb85a55,#ffb85a00),radial-gradient(4.5% 6% at 31.8% 18.7%,#ffb85a55,#ffb85a00),radial-gradient(4.5% 6% at 40.9% 18.7%,#ffb85a55,#ffb85a00),radial-gradient(4.5% 6% at 50.0% 18.7%,#ffb85a55,#ffb85a00),radial-gradient(4.5% 6% at 59.1% 18.7%,#ffb85a55,#ffb85a00),radial-gradient(4.5% 6% at 68.2% 18.7%,#ffb85a55,#ffb85a00),radial-gradient(4.5% 6% at 77.3% 18.7%,#ffb85a55,#ffb85a00),radial-gradient(4.5% 6% at 86.4% 18.7%,#ffb85a55,#ffb85a00),radial-gradient(4.5% 6% at 95.5% 18.7%,#ffb85a55,#ffb85a00)!important}.tcg #ctv{opacity:.96}
 /* the Movies tab: a screening room, from the back row */
-.cine i:nth-child(1){background-image:url(mshop-far.jpg)!important}.cine i:nth-child(2){background-image:url(mshop-near.webp)!important}.cine i:nth-child(3){background-image:url(mshop-front.webp)!important}
 .cine i:nth-child(1)::before{background:radial-gradient(closest-side,#ff3d6e40,#3ae0ff1c 60%,#3ae0ff00)!important}
 .cine i:nth-child(1)::after{content:"";position:absolute;left:30.6%;top:0;width:38.8%;height:59.1%;clip-path:polygon(43% 0,57% 0,100% 56%,100% 100%,0 100%,0 56%);background:linear-gradient(#cfe4ff00,#cfe4ff2e 30%,#cfe4ff0d 60%,#cfe4ff00);opacity:var(--beam,.8)}
 .cine i:nth-child(2)::before{background:radial-gradient(34% 26% at 50% 60%,#8fc4ff38,#8fc4ff00)!important;animation:none!important;opacity:var(--beam,.8)!important}
 /* the Shows tab: a video store in about 2002 */
-.vid i:nth-child(1){background-image:url(vshop-far.jpg)!important}.vid i:nth-child(2){background-image:url(vshop-near.webp)!important}.vid i:nth-child(3){background-image:url(vshop-front.webp)!important}
 .vid i:nth-child(1)::before{background:radial-gradient(closest-side,#ff8a2a40,#3a7bff24 60%,#3a7bff00)!important}
 .vid i:nth-child(2)::before{background:radial-gradient(20% 16% at 50% 41%,#a8c0ff2e,#a8c0ff00)!important;animation:none!important;opacity:var(--beam,.8)!important}
 /* under Park Row: the road is cut open, you drop past the pipes, and come out in the hideout */
@@ -232,8 +228,6 @@ html .quick .dd[aria-expanded=true]{text-shadow:none}
 .city>:not(canvas),.cam>:not(.g0),.cloud i:nth-child(odd),.below :is(.u4,.stm,.drip,.lampl),html [data-page] #tp::before{display:none!important}
 .onesky{position:absolute;left:0;top:0;width:100%;height:100%}.street.on .g0{background-image:url(m-street.jpg)}.cloud .w svg,html body::after,.tp-g i{animation:none!important}
 .below.on .u0{background-image:url(m-sewer.jpg)}html .below.on .crust{background-image:url(m-crust.webp)}html .below.on .pipes{background-image:url(m-pipes.webp)}html body::before{position:absolute;height:100%;background:linear-gradient(#120a26,#07060d 1400px)}html body::after{display:none}.below.on :is(.u1,.u2,.u3){background-image:none}
-.shop.ms i:nth-child(1){background-image:url(m-shop.jpg)!important}.shop.gs i:nth-child(1){background-image:url(m-gshop.jpg)!important}.shop.tcg i:nth-child(1){background-image:url(m-cshop.jpg)!important}.shop.cine i:nth-child(1){background-image:url(m-mshop.jpg)!important}.shop.vid i:nth-child(1){background-image:url(m-vshop.jpg)!important}
-html .shop i:nth-child(n+2){background-image:none!important}.shop i:nth-child(2)::before{animation:none!important}
 /* no layer is wider than the screen */
 html .shop>div,html .shop.deep>div{left:0!important;right:0;width:100%!important;margin-left:0!important;aspect-ratio:auto!important;height:calc(var(--pw)*.625);overflow:hidden}html .shop i{left:50%;right:auto;width:var(--pw);margin-left:calc(var(--pw)/-2)}
 .still :is(.street,.below,.cloud,.shop){display:none!important}html.still #videos{padding:40px 0!important}html.still .tp-low{padding-bottom:40px!important}.still *{animation:none!important}
@@ -241,3 +235,7 @@ html .shop>div,html .shop.deep>div{left:0!important;right:0;width:100%!important
 html .shop,html .shop.deep,html .shop>div{-webkit-mask-image:none!important;mask-image:none!important}html .shop::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:130px;background:linear-gradient(#0a0615,#0a061500)}
 .strip{backdrop-filter:none}
 }
+/* the five stores, one still painting each */
+.shop i::before,.shop i::after{content:none!important}.shop i{will-change:auto!important}
+html .shop.ms i{background-image:url(still-shop.jpg)}html .shop.gs i{background-image:url(still-gshop.jpg)}html .shop.tcg i{background-image:url(still-cshop.jpg)}html .shop.cine i{background-image:url(still-mshop.jpg)}html .shop.vid i{background-image:url(still-vshop.jpg)}
+@media(hover:none) and (pointer:coarse){html .shop.ms i{background-image:url(m-shop.jpg)}html .shop.gs i{background-image:url(m-gshop.jpg)}html .shop.tcg i{background-image:url(m-cshop.jpg)}html .shop.cine i{background-image:url(m-mshop.jpg)}html .shop.vid i{background-image:url(m-vshop.jpg)}}
