@@ -195,7 +195,7 @@ html :is([data-page=comics],[data-page=games],[data-page=cards],[data-page=movie
 .below .cut{position:absolute;inset:0;overflow:hidden}.below .cut>i{position:absolute;left:50%;top:0;width:var(--sw);aspect-ratio:2400/1300;margin-left:calc(var(--sw)/-2);background-size:100% 100%;will-change:transform}
 @media(max-width:900px){#videos{padding-bottom:150vh}}
 /* the hideout: old screens, water, drips, something watching from the side tunnels */
-.riv{position:absolute;left:19%;top:55%;width:62%;height:45%}.scr{position:absolute;opacity:.93}.pour{position:absolute;left:26.833%;top:14.615%;width:23.333%;height:86.154%}.pour.two{left:49.875%;top:51.523%;width:19.133%;height:70.646%;transform:scaleX(-1)}
+.scr{position:absolute;opacity:.93}
 @media(max-aspect-ratio:3/4){.below .cut>.pipes{width:calc(var(--sw)*.62);margin-left:calc(var(--sw)*-.31);top:calc(var(--sw)*.05)}}
 .wv{position:absolute;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,#b9ffe6,transparent);opacity:0;animation:wave 5.5s ease-in-out var(--w) infinite}@keyframes wave{0%{opacity:0;transform:translateX(-22%) scaleX(.5)}45%{opacity:.55}100%{opacity:0;transform:translateX(22%) scaleX(1.1)}}
 .drip{position:absolute;top:0;width:2.5px;height:3.2%;border-radius:2px;background:linear-gradient(transparent,#b9ffe6);opacity:0;animation:drip var(--d) cubic-bezier(.6,0,1,.7) var(--w) infinite}@keyframes drip{0%,62%{opacity:0;transform:none}64%{opacity:.8}100%{opacity:.7;transform:translateY(2900%)}}
@@ -229,11 +229,15 @@ html .quick .dd[aria-expanded=true]{text-shadow:none}
 /* phones and tablets: one flat painting per scene. A stack of full-size moving layers is what makes Safari give up on a page */
 @media(hover:none) and (pointer:coarse){
 :is(.city,.fore,.cam,.cloud,.below,.shop,.tp-g),:is(.city,.fore,.cam,.cloud,.below,.shop,.tp-g) *{will-change:auto!important}
-.city>:not(.c0),.city .c0>*,.fore,.cam>:not(.g0),.cloud i:nth-child(odd),.below :is(.riv,.u4,.stm,.drip,.lampl),html [data-page] #tp::before{display:none!important}
-html .city .c0{background-image:url(m-city.jpg)}.street.on .g0{background-image:url(m-street.jpg)}.cloud .w svg,html body::after,.tp-g i{animation:none!important}
-.below.on .u0{background-image:url(m-sewer.jpg)}.below.on :is(.u1,.u2,.u3){background-image:none}
+.city>:not(canvas),.cam>:not(.g0),.cloud i:nth-child(odd),.below :is(.u4,.stm,.drip,.lampl),html [data-page] #tp::before{display:none!important}
+.onesky{position:absolute;left:0;top:0;width:100%;height:100%}.street.on .g0{background-image:url(m-street.jpg)}.cloud .w svg,html body::after,.tp-g i{animation:none!important}
+.below.on .u0{background-image:url(m-sewer.jpg)}html .below.on .crust{background-image:url(m-crust.webp)}html .below.on .pipes{background-image:url(m-pipes.webp)}html body::before{position:absolute;height:100%;background:linear-gradient(#120a26,#07060d 1400px)}html body::after{display:none}.below.on :is(.u1,.u2,.u3){background-image:none}
 .shop.ms i:nth-child(1){background-image:url(m-shop.jpg)!important}.shop.gs i:nth-child(1){background-image:url(m-gshop.jpg)!important}.shop.tcg i:nth-child(1){background-image:url(m-cshop.jpg)!important}.shop.cine i:nth-child(1){background-image:url(m-mshop.jpg)!important}.shop.vid i:nth-child(1){background-image:url(m-vshop.jpg)!important}
 html .shop i:nth-child(n+2){background-image:none!important}.shop i:nth-child(2)::before{animation:none!important}
+/* no layer is wider than the screen */
+html .shop>div,html .shop.deep>div{left:0!important;right:0;width:100%!important;margin-left:0!important;aspect-ratio:auto!important;height:calc(var(--pw)*.625);overflow:hidden}html .shop i{left:50%;right:auto;width:var(--pw);margin-left:calc(var(--pw)/-2)}
+.still :is(.street,.below,.cloud,.shop){display:none!important}html.still #videos{padding:40px 0!important}html.still .tp-low{padding-bottom:40px!important}.still *{animation:none!important}
+:is(.top,.top::after,.strip,.drop){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html .shop,html .shop.deep,html .shop>div{-webkit-mask-image:none!important;mask-image:none!important}html .shop::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:130px;background:linear-gradient(#0a0615,#0a061500)}
 .strip{backdrop-filter:none}
 }
